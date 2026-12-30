@@ -22,7 +22,7 @@ const tmClear = root => { for (const id of Object.keys(TIMERS)) if (!document.ge
 document.addEventListener('visibilitychange', ()=>{ for (const id of Object.keys(TIMERS)) tmTick(id); });
 // practice state
 const PR = {casper:null, cdat:null, adat:null, mmi:null};
-const PR_NOTE = '<p class="pr-note">Quick practice only. Use the study resources above for real prep.</p>';
+const PR_NOTE = '<p class="pr-note">Quick practice only. Use the study resources on this page for real prep.</p>';
 const prHead = (id, h) => '<div class="pr-head"><h4>'+esc(h)+'</h4><div class="pr-btns"><button type="button" class="btn btn-outline sm" data-prnew="'+id+'">New questions</button><button type="button" class="btn btn-ghost sm" data-prstart="'+id+'">Start over</button></div></div>'+PR_NOTE;
 function prNew(id){
   if (id==='casper') PR.casper = {set:shuffle(CASPER_Q).slice(0,3), done:{}, txt:{}};
@@ -82,7 +82,7 @@ function drawMmiSchools(){
   const L = on.filter(s=>/\bMMI\b|multiple mini/i.test(txt(s)));
   const lk = ([t,u]) => '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+I.ext+'</a>';
   const onC = CTY.filter(c=>HAS(c) && isOn(c));
-  el.innerHTML = '<p class="cty-now">Showing '+esc(onC.length ? onC.join(', ') : 'no countries')+'. <a href="#schools">Change countries</a></p>'
+  el.innerHTML = '<p class="cty-now">Showing '+esc(onC.length ? onC.join(', ') : 'no countries')+'. <a href="#schools" data-pick-cty>Change countries</a></p>'
     + (L.length ? '<ul class="tg-list">'+L.map(s=>{ const m = s.country ? ((s.rows||[]).find(r=>/\bMMI\b|multiple mini/i.test(r[1]))||['',''])[1] : s.d.other; return '<li><a href="#schools" data-card="'+s.id+'">'+esc(s.name)+'</a><span class="tg-c">'+esc(cOf(s))+'</span><p>'+esc(m)+'</p><div class="srcs sm">'+s.src.slice(0,2).map(lk).join('')+'</div></li>'; }).join('')+'</ul>'
       : '<p class="checked">None of the schools shown mention an MMI.</p>')
     + '<p class="checked">Found by searching each school\u2019s details in this guide for an MMI. Other schools use panel, structured or video interviews, or none; see each school card.</p>';

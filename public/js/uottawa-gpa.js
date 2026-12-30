@@ -37,14 +37,15 @@ function uoGPA(st){
 function drawUoGpa(E){
   const el = $('uoGpa'); if (!el) return;
   const g = uoGPA(E), lk = ([t,u]) => '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+I.ext+'</a>';
+  el.hidden = !g.n && !(E.p||[]).length && !(E.x||[]).length; if (el.hidden) return;
+  const wasOpen = !!el.querySelector('details[open]');
   const sk = [g.skip.ip && g.skip.ip+' in progress', g.skip.pf && g.skip.pf+' pass/fail', g.skip.dr && g.skip.dr+' withdrawn', g.skip.none && g.skip.none+' with no grade yet'].filter(Boolean);
-  el.innerHTML = '<div class="uo-top"><div><h3>Your uOttawa GPA</h3><p class="uo-note">This is your uOttawa GPA out of 10. Each dental school converts it differently, so check your GPA on each school card.</p></div>'
-    + '<div class="uo-big">'+(g.cgpa===null ? '<b>\u2013</b>' : '<b>'+g.cgpa.toFixed(2)+'</b>')+'<small>/10 cumulative</small></div></div>'
-    + (g.cgpa===null ? '<p class="checked" style="margin:6px 0 0">Add letter grades to your courses to see it.</p>'
-      : '<p class="checked uo-sub">From '+g.n+' graded course'+(g.n===1?'':'s')+' ('+g.units+' units)'+(sk.length ? '. Not counted: '+esc(sk.join(', ')) : '')+'.</p>'
-        + '<ul class="uo-terms">'+g.terms.map(x=>'<li><span>'+esc(x.t || 'Term not set')+'</span><b>'+x.gpa.toFixed(2)+'</b><small>'+x.units+' units</small></li>').join('')+'</ul>')
-    + (g.flags.length ? '<div class="unclear uo-flags"><b>Unclear in uOttawa\u2019s rules</b><ul>'+g.flags.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul></div>' : '')
-    + '<details class="uo-how"><summary>How it\u2019s calculated</summary><ul>'
+  el.innerHTML = '<div class="uo-top"><div><h3>Your uOttawa GPA</h3><p class="soft">'+(g.cgpa===null ? 'Add a grade to a course to see it.' : 'From '+g.n+' graded course'+(g.n===1?'':'s')+(sk.length ? '. Not counted: '+esc(sk.join(', ')) : '')+'.')+'</p></div>'
+    + (g.cgpa===null ? '' : '<div class="uo-big"><b>'+g.cgpa.toFixed(2)+'</b><small>out of 10</small></div>')+'</div>'
+    + (g.flags.length ? '<div class="unclear uo-flags"><b>Good to know</b><ul>'+g.flags.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul></div>' : '')
+    + '<details class="lm uo-how"'+(wasOpen?' open':'')+'><summary>'+(g.terms.length ? 'GPA by term, and how it\u2019s calculated' : 'How it\u2019s calculated')+'</summary>'
+    + (g.terms.length ? '<ul class="uo-terms">'+g.terms.map(x=>'<li><span>'+esc(x.t || 'Term not set')+'</span><b>'+x.gpa.toFixed(2)+'</b><small>'+x.units+' units</small></li>').join('')+'</ul>' : '')
+    + '<p>Each dental school converts this differently. Your GPA for each one is on its card.</p><ul>'
     + '<li>Each letter grade has a value: A+ 10, A 9, A\u2212 8, B+ 7, B 6, C+ 5, C 4, D+ 3, D 2, E 1, F 0 (EIN and ABS also count as 0).</li>'
     + '<li>Each course is weighted by its units: units \u00d7 grade value, added up, then divided by the total units of graded courses, passed or failed.</li>'
     + '<li>Pass/fail (S or NS) and withdrawn (DR) courses don\u2019t count. In-progress courses count once they have a final grade.</li>'

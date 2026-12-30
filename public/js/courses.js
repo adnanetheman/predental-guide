@@ -32,7 +32,7 @@ function addMany(){
   const names = pc.found.map(canon);
   $('cqMsg').textContent = (r.added ? 'Added '+r.added+' course'+(r.added>1?'s':'')+'.' : (pc.found.length ? 'No new courses added.' : 'None of those codes were found.'))
     + (r.had ? ' '+r.had+' '+(r.had>1?'were':'was')+' already on your list.' : '')
-    + (pc.miss.length ? ' Couldn\u2019t find '+andList(pc.miss)+'. Check '+(pc.miss.length>1?'those codes':'that code')+', or count '+(pc.miss.length>1?'them':'it')+' by subject below.' : '');
+    + (pc.miss.length ? ' Couldn\u2019t find '+andList(pc.miss)+'. Check '+(pc.miss.length>1?'those codes':'that code')+', or count '+(pc.miss.length>1?'them':'it')+' under More options.' : '');
   $('cq').value = pc.miss.join(', '); optIdx = -1; drawOpts(); $('opts').hidden = true; $('cq').setAttribute('aria-expanded','false');
   return names;
 }
@@ -52,7 +52,7 @@ function drawOpts(){
   if (!norm(q)){ box.hidden = true; $('cq').setAttribute('aria-expanded','false'); return; }
   const added = new Set(st.p.map(p=>p.code));
   box.innerHTML = optList.length ? optList.map((u,i)=>'<li class="opt'+(added.has(u.code)?' added':'')+'" role="option" id="opt-'+i+'" data-code="'+esc(u.code)+'" aria-selected="'+(i===optIdx)+'"><b>'+esc(u.code)+(u.fr?' <small style="font-weight:500;color:var(--muted-foreground)">/ '+esc(u.fr)+'</small>':'')+'</b><span>'+esc(u.title)+' \u00b7 '+esc(CATNAME[u.cat])+(u.unc?' (unclear)':'')+' \u00b7 '+esc(u.units)+' units = '+wTxt(u.w)+' \u00b7 '+(u.lab?'lab':'no lab')+' \u00b7 '+esc(u.now?'former course, '+u.yrs:u.yrs)+'</span><em>'+(added.has(u.code)?'Added':'Add')+'</em></li>').join('')
-    : '<li class="opt-empty" role="presentation">No uOttawa course in this list matches. Add it by subject below instead.</li>';
+    : '<li class="opt-empty" role="presentation">We couldn\u2019t find that course. Use \u201cAdd a course that isn\u2019t listed\u201d for your GPA, or count it under More options.</li>';
   box.hidden = false; $('cq').setAttribute('aria-expanded','true');
   $('cq').setAttribute('aria-activedescendant', optIdx>=0 && optList[optIdx] ? 'opt-'+optIdx : '');
 }
@@ -162,13 +162,14 @@ function drawLP(){
   $('lpSrc').innerHTML = esc(C.says)+' It doesn\u2019t say which start year each set applies to, so check which one your uoZone or academic advisor shows. <a href="'+esc(C.url)+'" target="_blank" rel="noopener">Program page</a>, checked '+esc(C.chk||UO_CHECKED)+'.';
   $('lpYears').innerHTML = '<legend>Years you finished or are taking</legend>' + Object.keys(C.lv).map(y=>{
     const on = lp.yrs.has(+y);
-    return '<button type="button" class="yr" data-yr="'+y+'" aria-pressed="'+on+'">Year '+y+' <i>'+y+'000-level, '+C.lv[y].length+'</i></button>';
+    return '<button type="button" class="yr" data-yr="'+y+'" aria-pressed="'+on+'">Year '+y+' <i>'+C.lv[y].length+' course'+(C.lv[y].length===1?'':'s')+'</i></button>';
   }).join('');
   $('lpAdd').disabled = !lp.yrs.size;
   const chips = list => list.map(c=>!UOBY[c] ? '<span class="chip off" title="Not in this site\u2019s course list">'+esc(c)+' (not in list)</span>'
     : '<button type="button" class="chip" data-addc="'+esc(c)+'"'+(have.has(canon(c))?' disabled aria-label="'+esc(c)+' added"':' aria-label="Add '+esc(c)+'"')+'>'+esc(c)+(have.has(canon(c))?' \u2713':'')+'</button>').join('');
   const cp = sv || {P, C};
-  $('lpChoices').innerHTML = '<b>Also in '+esc(pShort(cp.P))+', not added for you</b>You pick these yourself. Tap a course to add it.<ul>'
+  $('lpChoicesD').hidden = !sv;
+  $('lpChoices').innerHTML = 'Also part of '+esc(pShort(cp.P))+'. Tap a course to add it.<ul>'
     + cp.C.ch.map(ch=>'<li>'+esc(ch.t)+(ch.c ? (ch.c.length>6 ? '<details><summary class="linkbtn" style="display:inline-flex;align-items:center">Show the '+ch.c.length+' courses</summary><div>'+chips(ch.c)+'</div></details>' : '<div>'+chips(ch.c)+'</div>') : '')+'</li>').join('')
     + '</ul>';
 }
@@ -199,10 +200,10 @@ function lpDo(replace){
   lpOpen = false; lpPend = null; $('lpAsk').hidden = true;
   const r = lpAddCodes(codes, true);
   $('lpMsg').textContent = (removed ? 'Removed '+removed+' course'+(removed>1?'s':'')+' from your earlier program. ' : '')
-    + (r.added ? 'Added '+r.added+' compulsory course'+(r.added>1?'s':'') : 'No new courses added')
+    + (r.added ? 'Added '+r.added+' required course'+(r.added>1?'s':'') : 'No new courses added')
     + ' for '+yrList(ys)+' of '+pShort(P)+'.'+(r.had ? ' '+r.had+' '+(r.had>1?'were':'was')+' already on your list.' : '')
     + (r.miss.length ? ' '+andList(r.miss)+(r.miss.length>1?' aren\u2019t':' isn\u2019t')+' in this site\u2019s course list, so '+(r.miss.length>1?'they weren\u2019t':'it wasn\u2019t')+' added.' : '')
-    + (r.added ? ' You can remove any of them below.' : '');
+    + (r.added ? ' Now add your grades below.' : '');
   $('lpChange').focus();
 }
 $('lpProg').addEventListener('change', e=>{ lp.prog=e.target.value; lp.coh='cur'; lp.yrs.clear(); $('lpMsg').textContent=''; $('lpAsk').hidden=true; drawLP(); $('lpProg').focus(); });

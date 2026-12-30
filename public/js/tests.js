@@ -34,22 +34,29 @@ function drawTests(){
         : '<ul class="tg-list">'+L.map(s=>{ const tx = tText(s,t.id); return '<li><a href="#schools" data-card="'+s.id+'">'+esc(s.name)+'</a><span class="tg-c">'+esc(cOf(s))+'</span>'+(tx?'<p>'+esc(tx)+'</p>':'')+lk(s.src.slice(0,3),'sm')+'</li>'; }).join('')+'</ul>')
       + '</div>').join('');
     const grp = (g, h) => { const L = t.res.filter(r=>r.g===g); return L.length ? '<h5>'+h+'</h5><ul class="res-list">'+L.map(res).join('')+'</ul>' : ''; };
-    const dd = (dates.length ? 'Dates already in this guide: '+dates.map(x=>esc(SBY[x.s].name)+': '+esc(x.t)+', '+esc(dlWhen(x))).join('; ')+'. <a href="#deadlines">See all deadlines</a>. ' : '')+'Each school sets its own date, so check its page.';
-    const sb = '<p class="cty-now">Showing '+esc(onC.length ? onC.join(', ') : 'no countries')+'. <a href="#schools">Change countries</a></p>' + (on.length ? '<div class="tgs">'+sch+'</div>' : '<p class="checked">No countries are turned on.</p>');
+    const dd = (dates.length ? 'Dates in this guide: '+dates.map(x=>esc(SBY[x.s].name)+': '+esc(x.t)+', '+esc(dlWhen(x))).join('; ')+'. <a href="#deadlines">See all deadlines</a>. ' : '')+'Each school sets its own date, so check its page.';
+    const sb = '<p class="cty-now">Showing '+esc(onC.length ? onC.join(', ') : 'no countries')+'. <a href="#schools" data-pick-cty>Change countries</a></p>' + (on.length ? '<div class="tgs">'+sch+'</div>' : '<p class="checked">No countries are turned on.</p>');
     if (built){ $('tdt-'+t.id).innerHTML = dd; $('tsch-'+t.id).innerHTML = sb; return ''; }
-    return '<section class="tst card" id="tests-'+t.id+'" aria-labelledby="th-'+t.id+'">'
-      + '<div class="tst-head"><h3 id="th-'+t.id+'">'+esc(t.name)+'</h3><p>Run by '+esc(t.by)+'. Facts from its official pages, checked '+TESTS_CHECKED+'.</p></div>'
-      + '<dl class="tst-dl">'+t.rows.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+val(v)+'</dd></div>').join('')
-      + '<div><dt>When schools need it</dt><dd id="tdt-'+t.id+'">'+dd+'</dd></div></dl>'
-      + '<h4>Official sources</h4>'+lk(t.src)
-      + '<h4>Schools in this guide</h4><div id="tsch-'+t.id+'">'+sb+'</div>'
-      + '<h4>Study resources</h4><p class="res-note">Not endorsed by Predental Guide. Prices change, so check the site.</p>'
-      + (t.resNote ? '<p class="checked">'+esc(t.resNote)+'</p>' : '')
-      + grp('official','Official materials') + grp('free','Free') + grp('paid','Paid')
-      + (t.id==='casper' ? '<h5>Paid</h5><p class="checked">None listed, for the reason above.</p>' : '')
-      + pracLaunch(t.id)
+    const fact = ([k,v]) => '<div><dt>'+esc(k)+'</dt><dd>'+val(v)+'</dd></div>', top = ['What it is','Length','How to register'];
+    const fold = (h, body) => '<details class="fold"><summary>'+h+'</summary>'+body+'</details>';
+    return '<section class="tst card" id="tests-'+t.id+'" aria-labelledby="th-'+t.id+'" hidden>'
+      + '<div class="tst-head"><div><h3 id="th-'+t.id+'">'+esc(t.name)+'</h3><p>Run by '+esc(t.by)+'</p></div><button type="button" class="btn btn-primary" data-pracopen="'+t.id+'" aria-haspopup="dialog">Start practice</button></div>'
+      + '<dl class="tst-dl">'+t.rows.filter(x=>top.includes(x[0])).map(fact).join('')+'</dl>'
+      + fold('Cost, scoring and other facts', '<dl class="tst-dl">'+t.rows.filter(x=>!top.includes(x[0])).map(fact).join('')+'</dl>')
+      + fold('Schools and dates', '<p class="tst-p" id="tdt-'+t.id+'">'+dd+'</p><div id="tsch-'+t.id+'">'+sb+'</div>')
+      + fold('Study resources', (t.resNote ? '<p class="checked">'+esc(t.resNote)+'</p>' : '')
+        + grp('official','Official materials') + grp('free','Free') + grp('paid','Paid'))
+      + fold('Official sources', lk(t.src))
+      + '<p class="checked">'+esc(PRAC_L[t.id][1])+'</p>'
       + '</section>';
   }).join('');
   if (!built){ $('testsBody').innerHTML = dyn; $('testsBody').dataset.built = '1'; for (const t of TESTS) drawPrac(t.id); drawPrac('mmi'); }
   drawMmiSchools();
+}
+// The Tests page shows one test at a time.
+let curTest = 'casper';
+function showTest(k){
+  curTest = $('tests-'+k) ? k : 'casper';
+  for (const el of document.querySelectorAll('.tst')) el.hidden = el.id!=='tests-'+curTest;
+  for (const a of document.querySelectorAll('.tst-jump a')) a.getAttribute('href')==='#tests-'+curTest ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current');
 }

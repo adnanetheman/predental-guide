@@ -19,26 +19,34 @@ function dlShown(){
   return {up, past, warn: DL.filter(x=>!x.d && set.has(x.s))};
 }
 function dlRow(x, past){
-  const sc = SBY[x.s], D = pd(x.d), days = Math.round((D - todayD())/864e5);
-  const id = dlId(x), on = !dls.off.has(id);
+  const sc = SBY[x.s], id = dlId(x), un = !x.d, D = un ? null : pd(x.d), days = un ? 0 : Math.round((D - todayD())/864e5), on = !dls.off.has(id);
   const when = x.when || (MON3[D.getMonth()]+' '+D.getDate()+', '+D.getFullYear()+(x.e ? ' to '+MON3[pd(x.e).getMonth()]+' '+pd(x.e).getDate() : ''));
-  const tag = past ? '<span class="dl-tag">Passed</span>' : (days<=0 ? '<span class="dl-tag soon">Now</span>' : days<=60 ? '<span class="dl-tag soon">In '+days+' day'+(days>1?'s':'')+'</span>' : '');
-  return '<li class="dl-item'+(past?' past':'')+'"><div class="dl-date" aria-hidden="true">'+(x.e ? '<small>During</small><b style="font-size:18px">'+MON3[D.getMonth()]+'</b>' : '<small>'+MON3[D.getMonth()]+'</small><b>'+D.getDate()+'</b>')+'<small>'+D.getFullYear()+'</small></div>'
-    + '<div class="dl-main"><button type="button" class="dl-open" data-dlopen="'+esc(id)+'" aria-haspopup="dialog"><b>'+esc(dlNm(sc))+'</b><span>'+esc(x.t)+' \u00b7 '+esc(when)+'</span></button>'+(x.y?'<span>'+esc(x.y)+'</span>':'')+'</div>'
-    + '<div class="dl-side">'+tag+(past ? '' : '<label class="chk"><button type="button" class="switch sm" role="switch" data-cal="'+esc(id)+'" aria-checked="'+on+'" aria-label="Add '+esc(dlNm(sc)+', '+x.t+', '+when)+' to the calendar file"></button></label>')+'</div></li>';
+  const tag = un ? '<span class="dl-tag soon">Not confirmed</span>' : past ? '' : (days<=0 ? '<span class="dl-tag soon">Now</span>' : days<=60 ? '<span class="dl-tag'+(days<=14?' soon':'')+'">In '+days+' day'+(days>1?'s':'')+'</span>' : '');
+  const box = un ? '' : '<div class="dl-date" aria-hidden="true"><small>'+(x.e?'From ':'')+MON3[D.getMonth()]+'</small><b>'+D.getDate()+'</b><small>'+D.getFullYear()+'</small></div>';
+  return '<li class="dl-item'+(past?' past':'')+(un?' un':'')+'">'+box
+    + '<button type="button" class="dl-open" data-dlopen="'+esc(id)+'" aria-haspopup="dialog"><b>'+esc(sc.name)+'</b><span>'+esc(x.t)+(un || x.e || x.when ? ' \u00b7 '+esc(when) : '<span class="sr">, '+esc(when)+'</span>')+'</span></button>'
+    + '<div class="dl-side">'+tag+(past || un ? '' : '<label class="chk"><button type="button" class="switch sm" role="switch" data-cal="'+esc(id)+'" aria-checked="'+on+'" aria-label="Add '+esc(dlNm(sc)+', '+x.t+', '+when)+' to the calendar file"></button></label>')+'</div></li>';
 }
 function drawDeadlines(){
   const {up, past, warn} = dlShown();
   $('dlPick').hidden = dls.f!=='pick';
   $('dlPick').innerHTML = ALL_S.filter(x=>isOn(cOf(x))).map(x=>'<button type="button" class="chip" data-dp="'+x.id+'" aria-pressed="'+dls.pick.has(x.id)+'">'+esc(dlNm(x))+'</button>').join('');
   for (const b of $('dlTabs').children) b.setAttribute('aria-pressed', b.dataset.df===dls.f);
-  const empty = dls.f==='pick' && !dls.pick.size ? 'Pick one or more schools above.' : dls.f==='match' && !dlSchools().size ? 'You don\u2019t match any Canadian school yet. Add your courses in the checker, or pick schools.' : 'No dates for these schools.';
-  $('dlList').innerHTML = (up.length||past.length) ? up.map(x=>dlRow(x,false)).join('') + past.map(x=>dlRow(x,true)).join('') : '<li class="card empty">'+esc(empty)+'</li>';
-  $('dlWarn').innerHTML = warn.map(x=>{ const sc=SBY[x.s]; return '<li><b>'+esc(dlNm(sc))+': '+esc(x.t)+', '+esc(x.when)+'</b>'+esc(x.w)+' <a href="'+esc(dlSrc(x)[1])+'" target="_blank" rel="noopener">'+esc(dlSrc(x)[0])+'</a>'+dlTl(x)+'</li>'; }).join('');
-  $('dlWarnH').hidden = $('dlWarnP').hidden = $('dlWarn').hidden = !warn.length;
+  const empty = dls.f==='pick' && !dls.pick.size ? 'Pick one or more schools above to see their dates.' : dls.f==='match' && !dlSchools().size ? 'You don\u2019t match a Canadian school yet. <a href="#courses">'+(hasInput(st) ? 'Update my courses' : 'Add my courses')+'</a>' : 'No confirmed dates coming up for these schools.';
+  $('dlList').innerHTML = up.length ? up.map(x=>dlRow(x,false)).join('') : '<li class="empty">'+empty+'</li>';
+  $('dlPast').innerHTML = past.map(x=>dlRow(x,true)).join('');
+  $('dlPastT').textContent = 'Past dates ('+past.length+')'; $('dlPastD').hidden = !past.length;
+  $('dlWarn').innerHTML = warn.map(x=>dlRow(x,false)).join('');
+  $('dlWarnBox').hidden = !warn.length; $('dlChoose').hidden = !up.length;
   const sel = calSel();
-  $('calCount').textContent = sel.length ? sel.length+' upcoming date'+(sel.length>1?'s':'')+' selected.' : 'No upcoming dates selected.';
+  $('calCount').textContent = sel.length ? sel.length+' upcoming date'+(sel.length>1?'s':'') : 'No dates selected';
   $('calBtn').disabled = !sel.length;
+}
+function dlClick(e){
+  const o=e.target.closest('[data-dlopen]'); if (o){ const id=o.dataset.dlopen; popOpen('dl', id, o, {small:1, refind:()=>[...document.querySelectorAll('[data-dlopen]')].find(b=>b.dataset.dlopen===id)}); return; }
+  const b=e.target.closest('[data-cal]'); if(!b){ const l=e.target.closest('label.chk'); if(l){ e.preventDefault(); l.querySelector('button').click(); } return; }
+  const id=b.dataset.cal; dls.off.has(id)?dls.off.delete(id):dls.off.add(id); drawDeadlines();
+  [...document.querySelectorAll('[data-cal]')].find(x=>x.dataset.cal===id)?.focus();
 }
 const calSel = () => dlShown().up.filter(x=>!dls.off.has(dlId(x)));
 const icsEsc = t => String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
@@ -86,9 +94,5 @@ $('calFb').addEventListener('click', async e=>{
 });
 $('dlTabs').addEventListener('click', e=>{ const b=e.target.closest('[data-df]'); if(!b) return; dls.f=b.dataset.df; drawDeadlines(); b.focus(); });
 $('dlPick').addEventListener('click', e=>{ const b=e.target.closest('[data-dp]'); if(!b) return; const id=b.dataset.dp; dls.pick.has(id)?dls.pick.delete(id):dls.pick.add(id); drawDeadlines(); document.querySelector('[data-dp="'+id+'"]')?.focus(); });
-$('dlList').addEventListener('click', e=>{
-  const o=e.target.closest('[data-dlopen]'); if (o){ const id=o.dataset.dlopen; popOpen('dl', id, o, {small:1, refind:()=>[...document.querySelectorAll('[data-dlopen]')].find(b=>b.dataset.dlopen===id)}); return; }
-  const b=e.target.closest('[data-cal]'); if(!b){ const l=e.target.closest('label.chk'); if(l){ e.preventDefault(); l.querySelector('button').click(); } return; }
-  const id=b.dataset.cal; dls.off.has(id)?dls.off.delete(id):dls.off.add(id); drawDeadlines();
-  [...document.querySelectorAll('[data-cal]')].find(x=>x.dataset.cal===id)?.focus();
-});
+for (const id of ['dlList','dlWarn','dlPast']) $(id).addEventListener('click', dlClick);
+$('dlChoose').addEventListener('click', e=>{ const on = $('dlList').classList.toggle('choosing'); e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Done' : 'Choose dates'; });

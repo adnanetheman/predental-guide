@@ -8,7 +8,7 @@ function drawLegend(){
 function drawMapList(){
   const groups = CTY.filter(c=>HAS(c) && isOn(c));
   const n = pinList().length;
-  $('mapListT').textContent = 'List of every school on the map ('+n+')';
+  $('mapListT').textContent = 'Schools on the map ('+n+')';
   $('mapList').innerHTML = groups.length ? groups.map(c=>'<h4>'+esc(c)+'</h4><ul>'+pinList().filter(p=>cOf(p.s)===c).map(p=>
     '<li><span class="dot d-'+p.k+'" aria-hidden="true"></span><div><b>'+esc(p.s.name)+'</b><span>'+esc(GEO[p.s.id][0])+' \u00b7 '+esc(p.t)+'</span></div>'
     + '<div class="ml-act"><button type="button" class="btn btn-ghost sm" data-show="'+p.s.id+'" aria-label="Show '+esc(p.s.name)+' on the map">Show on map</button><button type="button" class="btn btn-outline sm" data-card="'+p.s.id+'" aria-label="See the full card for '+esc(p.s.name)+'">See card</button></div></li>').join('')+'</ul>').join('')
@@ -22,17 +22,19 @@ function drawMap(){
   if (mode==='globe' && G){ regroupGlobe(true); if (landTex) paintLand(); else if (G.polygonsData().length) G.polygonCapColor(G.polygonCapColor()); }
   for (const b of document.querySelectorAll('[data-mv]')){ b.setAttribute('aria-pressed', b.dataset.mv===(mode||wantMode())); }
 }
+let modeRun = 0; // the latest map style asked for wins, even if the globe finishes loading later
 async function setMode(m){
+  const run = ++modeRun;
   closePop(); zoomed = null; $('mapBack').hidden = true; vb = VB0.slice(); markRegion(null);
-  await loadLand();
+  await loadLand(); if (run!==modeRun) return;
   if (m==='globe'){
     if (mode!=='flat'){ mode='flat'; drawFlat(); }
     $('mapStatus').textContent = 'Loading the 3D globe\u2026'; $('mapNote').textContent = 'Loading the 3D globe\u2026 The flat map works in the meantime.';
-    try { await loadGlobeLib(); mode='globe'; buildGlobe(); $('mapStatus').textContent = ''; $('mapNote').textContent = 'Drag to turn the globe, scroll or pinch to zoom.'; }
-    catch(e){ globeFailed = true; mode='flat'; drawFlat(); $('mapStatus').textContent = ''; $('mapNote').textContent = 'The 3D globe couldn\u2019t load here, so this is the flat map.'; }
+    try { await loadGlobeLib(); if (run!==modeRun) return; mode='globe'; buildGlobe(); $('mapStatus').textContent = ''; $('mapNote').textContent = 'Drag to turn, pinch or scroll to zoom, and tap a pin to see a school.'; }
+    catch(e){ if (run!==modeRun) return; globeFailed = true; mode='flat'; drawFlat(); $('mapStatus').textContent = ''; $('mapNote').textContent = 'The 3D globe couldn\u2019t load here, so this is the flat map.'; }
   } else {
     mode='flat'; G=null; drawFlat(); $('mapStatus').textContent = '';
-    $('mapNote').textContent = mapSt.view==='flat' ? 'Flat map, as you chose.' : 'Flat map, which loads faster on phones and smaller screens.';
+    $('mapNote').textContent = 'Tap a pin to see a school.';
   }
   if (!LAND.length) $('mapNote').textContent = 'The country outlines couldn\u2019t load, so only the pins show.';
   drawMap();

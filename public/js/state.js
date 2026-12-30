@@ -21,7 +21,7 @@ const BADGE = {
   match:['b-match','You match',I.check],
   check:['b-check','Matches, with notes',I.check],
   gaps:['b-gaps',null,I.half],
-  qc:['b-qc','Quebec college route',I.info]
+  qc:['b-qc','Quebec college needed',I.info]
 };
 const RANK = {match:0, check:1, gaps:2, qc:3};
 
@@ -40,7 +40,7 @@ function load(){
 }
 
 function drawCourses(){
-  $('courses').innerHTML = CATS.map(c=>{
+  $('catCounts').innerHTML = CATS.map(c=>{
     const v = +st.c[c.id] || 0;
     const ext = [];
     if (c.lab && v>0) ext.push('<label class="chk"><button type="button" class="switch sm" role="switch" data-lab="'+c.id+'" aria-checked="'+(!!st.l[c.id])+'" aria-label="'+esc(c.n)+' included a lab"></button>Included a lab</label>');
@@ -56,9 +56,24 @@ function drawCourses(){
 function syncFields(){
   $('gpa').value = st.gpa; $('pct').value = st.pct; $('yrs').value = st.yrs;
   $('dec').setAttribute('aria-checked', !!st.dec);
-  $('exTop').hidden = $('exMid').hidden = !st.ex;
+  $('exTop').hidden = $('exMid').hidden = $('exCourses').hidden = !st.ex;
   const any = hasInput(st);
-  $('sumEmpty').hidden = any;
-  $('sumTry').hidden = any;
-  $('schPrompt').hidden = any;
+  document.body.classList.toggle('has-input', any); // the first-visit steps show only without it
+  $('summary').hidden = $('toSchools').hidden = !any;
+  $('startCard').hidden = $('schPrompt').hidden = any;
+  $('pickEmpty').hidden = st.p.length + st.x.length > 0;
+  $('schAct').textContent = any ? 'See deadlines' : 'Add my courses';
+  $('schAct').href = any ? '#deadlines' : '#courses';
+  const used = [st.gpa!=='', st.pct!=='', st.dec, Object.values(st.c).some(v=>+v>0)].filter(Boolean).length;
+  $('moreUse').textContent = used ? used+' in use' : '';
 }
+// Opens "More options" on My courses at one field: gpa, pct, dec or catCounts.
+function openMore(id){
+  $('moreOpt').open = true;
+  if (curPage!=='courses') window.location.hash = 'courses';
+  setTimeout(()=>{ const el = $(id); el.scrollIntoView({behavior:'instant', block:'center'}); (id==='catCounts' ? el.querySelector('button:not([disabled])') : el).focus({preventScroll:true}); }, 120);
+}
+document.addEventListener('click', e=>{
+  const m = e.target.closest && e.target.closest('[data-more-opt]'); if (m){ e.preventDefault(); popCloseAll(true); openMore(m.dataset.moreOpt); return; }
+  if (e.target.closest && e.target.closest('[data-pick-cty]')) $('ctyD').open = true;
+});

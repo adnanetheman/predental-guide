@@ -110,7 +110,6 @@ const PRAC_L = {
   cdat:['Are you ready? Canadian DAT practice', 'Quick questions from the Canadian DAT\u2019s sections, with a score at the end.'],
   adat:['Are you ready? American DAT practice', 'Quick questions from the American DAT\u2019s sections, with a score at the end.']
 };
-const pracLaunch = id => '<div class="prac-l"><div><b>'+esc(PRAC_L[id][0])+'</b><p>'+esc(PRAC_L[id][1])+'</p></div><button type="button" class="btn btn-primary" data-pracopen="'+id+'" aria-haspopup="dialog">Start practice</button></div>';
 const pracPause = node => { for (const el of node.querySelectorAll('.ptimer')){ const id = el.id.slice(3); if (TIMERS[id]) tmToggle(id); } };
 document.addEventListener('click', e=>{
   const b = e.target.closest && e.target.closest('[data-pracopen]'); if (!b) return;

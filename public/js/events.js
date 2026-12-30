@@ -1,7 +1,7 @@
 // Clicks and typing on the My courses and Schools pages.
 
 // events
-$('courses').addEventListener('click', e=>{
+$('catCounts').addEventListener('click', e=>{
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.c){
     const id=b.dataset.c, v=Math.max(0, Math.min(6, (+st.c[id]||0) + (+b.dataset.d)*.5));
@@ -15,7 +15,7 @@ $('courses').addEventListener('click', e=>{
     st.up = !st.up; b.setAttribute('aria-checked', !!st.up); update(true);
   }
 });
-$('courses').addEventListener('click', e=>{ if (e.target.closest('label.chk') && !e.target.closest('button')) { e.preventDefault(); e.target.closest('label.chk').querySelector('button').click(); } });
+$('catCounts').addEventListener('click', e=>{ if (e.target.closest('label.chk') && !e.target.closest('button')) { e.preventDefault(); e.target.closest('label.chk').querySelector('button').click(); } });
 for (const id of ['gpa','pct','yrs']) $(id).addEventListener('input', e=>{ st[id]=e.target.value; save(); syncFields(); drawResults(); });
 $('dec').addEventListener('click', ()=>{ st.dec=!st.dec; update(true); });
 $('form').addEventListener('submit', e=>e.preventDefault());

@@ -1,6 +1,6 @@
 // Experiences page and log.
 
-let exSt = {items:[], guide:1};
+let exSt = {items:[]};
 try { const v = JSON.parse(localStorage.getItem('pdg-exp')||'null'); if (v && Array.isArray(v.items)) exSt = Object.assign(exSt, v); } catch(e){}
 const exSave = () => { try { localStorage.setItem('pdg-exp', JSON.stringify(exSt)); } catch(e){} };
 const exHrs = h => Math.round((+h||0)*10)/10;
@@ -46,7 +46,7 @@ function drawExpGuide(){
       + '</details></div>';
   }).join('');
   const onC = CTY.filter(c=>HAS(c) && isOn(c));
-  $('expCty').innerHTML = 'Showing schools in '+esc(onC.length ? onC.join(', ') : 'no countries')+'. <a href="#schools">Change countries</a>';
+  $('expCty').innerHTML = 'Showing schools in '+esc(onC.length ? onC.join(', ') : 'no countries')+'. <a href="#schools" data-pick-cty>Change countries</a>';
   $('expTips').innerHTML = EXP_TIPS.map(([h,t,src])=>'<li><b>'+esc(h)+'</b> '+esc(t)+' <span class="eg-src">'+src.map(lk).join(' \u00b7 ')+'</span></li>').join('');
   $('expAdvice').innerHTML = ADVICE.map(([t,ks])=>'<li>'+esc(t)+' <span class="eg-src">'+ks.map(k=>lk(ADV_SRC[k])).join(' \u00b7 ')+'</span></li>').join('');
 }
@@ -54,15 +54,14 @@ let exEdit = null, exGone = null;
 function drawExpLog(){
   if (!$('expList')) return;
   const T = exTot(), all = exAll();
-  $('expTotals').innerHTML = '<div class="ex-all"><b>'+hTxt(all)+'</b> logged'+(exSt.items.length ? ' across '+exSt.items.length+' '+(exSt.items.length===1?'entry':'entries') : '')+'</div><ul class="ex-chips">'
-    + EXT_KEYS.map(k=>'<li'+(T[k]?'':' class="zero"')+'><span>'+esc(EXT[k])+'</span><b>'+T[k]+' h</b></li>').join('')+'</ul>';
+  $('expTotals').innerHTML = exSt.items.length ? '<div class="ex-all"><b>'+hTxt(all)+'</b> logged</div><ul class="ex-chips">'
+    + EXT_KEYS.filter(k=>T[k]).map(k=>'<li><span>'+esc(EXT[k])+'</span><b>'+T[k]+' h</b></li>').join('')+'</ul>' : '';
   const L = exSt.items.slice().sort((a,b)=>(b.s||'').localeCompare(a.s||''));
   $('expList').innerHTML = L.length ? L.map(x=>'<li class="ex-item"><div class="ex-main"><b>'+esc(x.place)+'</b><span>'+esc(EXT[x.t])+' \u00b7 '+esc(exDate(x.s))+' to '+esc(x.e ? exDate(x.e) : 'now')+' \u00b7 '+esc(hTxt(exHrs(x.h)))+'</span>'+(x.sup?'<span>Supervisor: '+esc(x.sup)+'</span>':'')+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div>'
       + '<div class="ex-act"><button type="button" class="btn btn-outline sm" data-exedit="'+esc(x.id)+'" aria-label="Edit '+esc(x.place)+'">Edit</button><button type="button" class="btn btn-ghost sm" data-exdel="'+esc(x.id)+'" aria-label="Delete '+esc(x.place)+'">Delete</button></div></li>').join('')
-    : '<li class="card empty">No experiences yet. Add your first one above.</li>';
+    : '<li class="empty"><b>Nothing here yet</b>Add your first shadowing day, volunteer shift or job. Each school\u2019s details will then compare your hours with what it asks for.</li>';
   $('expUndo').hidden = !exGone;
   if (exGone) $('expUndo').innerHTML = 'Deleted \u201c'+esc(exGone.x.place)+'\u201d. <button type="button" class="btn btn-outline sm" data-exundo>Undo</button>';
-  if ($('expSum')) $('expSum').innerHTML = all ? '<b>'+hTxt(all)+' logged</b> in experiences. <span>See experiences</span>' : 'No experiences logged yet. <span>Log experiences</span>';
 }
 function exForm(x){
   const f = $('expForm'); exEdit = x ? x.id : null;
@@ -91,5 +90,3 @@ document.addEventListener('click', e=>{
   const dl = e.target.closest && e.target.closest('[data-exdel]'); if (dl){ const i = exSt.items.findIndex(y=>y.id===dl.dataset.exdel); if (i>=0){ exGone = {x:exSt.items[i], i}; exSt.items.splice(i,1); if (exEdit===exGone.x.id) exForm(null); exSave(); drawResults(); drawExpLog(); $('expUndo').querySelector('button')?.focus(); } return; }
   const un = e.target.closest && e.target.closest('[data-exundo]'); if (un && exGone){ exSt.items.splice(exGone.i, 0, exGone.x); exGone = null; exSave(); drawResults(); drawExpLog(); }
 });
-$('expGuide')?.addEventListener('toggle', e=>{ exSt.guide = e.currentTarget.open ? 1 : 0; exSave(); });
-if ($('expGuide')) $('expGuide').open = !!exSt.guide;

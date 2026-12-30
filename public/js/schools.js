@@ -1,6 +1,18 @@
 // Results, school cards and the "See details" pop-up content.
 
 let results = [];
+// Country groups the student has opened on the Schools page.
+const grpOpen = new Set();
+document.addEventListener('toggle', e=>{ const k = e.target.dataset && e.target.dataset.grp; if (k) e.target.open ? grpOpen.add(k) : grpOpen.delete(k); }, true);
+const INTL_NOTE = 'We list general dentistry programs that the Commission on Dental Accreditation of Canada (CDAC) treats as accredited for a licence in Canada, which includes US programs accredited by CODA. US schools are here only if they take Canadian or international applicants and accept the Canadian DAT, or publish at least 3 such admits a year. We can\u2019t score schools abroad because they use different grade scales and entry routes.';
+// List or map view on the Schools page.
+function setSchView(v){
+  const map = v==='map'; $('map').hidden = !map; $('schList').hidden = map;
+  for (const b of $('svTabs').children) b.setAttribute('aria-pressed', b.dataset.sv===v);
+  if (map && mode==='globe' && G){ const m = $('mapView'); G.width(m.clientWidth).height(m.clientHeight); }
+  if (map && mode==='flat' && $('pinG')) $('pinG').innerHTML = flatPins();
+}
+$('svTabs').addEventListener('click', e=>{ const b = e.target.closest('[data-sv]'); if (b) setSchView(b.dataset.sv); });
 function drawResults(){
   const E = eff(st);
   results = SCHOOLS.map(s=>({s, r:evalSchool(s, E)}));
@@ -9,18 +21,21 @@ function drawResults(){
   const matched = n('match')+n('check');
   $('sumBig').innerHTML = matched+'<small>of 10</small>';
   $('sumCap').textContent = matched===1 ? 'Canadian school you match' : 'Canadian schools you match';
-  $('sumSplit').innerHTML = [['match','var(--ok)'],['check','#7ba98f'],['gaps','var(--accent)'],['qc','#a9a197']].map(([k,c])=>'<b style="width:'+(n(k)*10)+'%;background:'+c+'"></b>').join('');
+  $('sumSplit').innerHTML = [['match','var(--ok)'],['check','#7ba98f'],['gaps','var(--gap)'],['qc','#a9a197']].map(([k,c])=>'<b style="width:'+(n(k)*10)+'%;background:'+c+'"></b>').join('');
   $('sumList').innerHTML = sorted.map(({s,r})=>'<li><a href="#s-'+s.id+'" data-go="'+s.id+'"><span class="dot d-'+r.state+'"></span><span class="nm">'+esc(s.name)+'</span><span class="st">'+esc(stLabel(r))+'</span></a></li>').join('');
 
   const shown = sorted.filter(x=> filter==='all' || (filter==='match' ? /match|check/.test(x.r.state) : x.r.state==='gaps' || x.r.state==='qc'));
   const ca = isOn('Canada'), abroad = CTY.filter(c=>c!=='Canada' && isOn(c) && HAS(c));
-  $('tabs').hidden = !ca; $('intlNote').hidden = true;
-  $('schoolsH').textContent = ca && !abroad.length ? 'Canadian dental schools' : !ca && abroad.length===1 ? 'Dental schools in '+(abroad[0]==='United States'?'the United States':abroad[0]) : 'Dental schools';
-  let ch = ca ? (abroad.length ? '<h4 class="cty-h">Canada</h4>' : '') + (shown.length ? shown.map(card).join('') : '<div class="card empty">No schools here yet. Try adding courses.</div>') : '';
-  if (abroad.length) ch += '<p class="intl-note cty-h" style="margin:8px 0 0;font:400 13px/1.45 var(--body)">'+esc($('intlNote').textContent)+'</p>' + abroad.map(c=>'<h4 class="cty-h">'+esc(c)+'</h4>'+INTL.filter(x=>x.country===c).map(intlCard).join('')).join('');
-  $('cards').innerHTML = ch || '<div class="card empty">No countries are turned on. Turn one on above.</div>';
-  const onC = CTY.filter(c=>HAS(c) && isOn(c));
-  $('ctyNow').innerHTML = 'Showing '+esc(onC.length ? onC.join(', ') : 'no countries')+'. <a href="#schools">Change countries</a>';
+  $('tabs').hidden = !ca;
+  if (!ca && abroad.length===1) grpOpen.add(abroad[0]);
+  const none = filter==='match' ? 'No matches yet. The other schools show what\u2019s missing.' : filter==='gaps' ? 'No gaps at any Canadian school.' : 'No schools to show.';
+  let ch = ca ? '<h3 class="cty-h">Canada</h3>'+(shown.length ? '<div class="cards">'+shown.map(card).join('')+'</div>' : '<p class="empty">'+none+'</p>') : '';
+  if (abroad.length) ch += '<div class="abroad"><h3 class="cty-h">Schools abroad</h3><p class="soft">Their degrees count toward a licence in Canada. We list their rules but can\u2019t score them for you.</p>'
+    + '<details class="lm" data-grp="note"'+(grpOpen.has('note')?' open':'')+'><summary>Learn more</summary><p>'+INTL_NOTE+'</p></details>'
+    + abroad.map(c=>{ const L = INTL.filter(x=>x.country===c); return '<details class="grp" data-grp="'+esc(c)+'"'+(grpOpen.has(c)?' open':'')+'><summary>'+esc(c)+' <span>'+L.length+' school'+(L.length===1?'':'s')+'</span></summary><div class="cards">'+L.map(intlCard).join('')+'</div></details>'; }).join('')+'</div>';
+  $('cards').innerHTML = ch || '<p class="empty">No countries are turned on. Choose one under Countries above.</p>';
+  const onC = CTY.filter(c=>HAS(c) && isOn(c)), allC = CTY.filter(HAS);
+  $('ctyNow').textContent = 'Countries: '+(onC.length===allC.length ? 'all' : onC.length ? onC.join(', ') : 'none');
   if (typeof drawMap==='function') drawMap();
   drawDeadlines();
   drawTests();
@@ -35,16 +50,16 @@ function row(st2, l, why, note){
 }
 function card({s, r}){
   const b = BADGE[r.state], miss = missList(r), W = [];
-  if (s.qc && !st.dec) W.push(['qc', s.qcNote]);
+  if (s.qc && !st.dec) W.push(['qc', s.qcNote, 'dec', 'I have a DEC']);
   if (s.stale) W.push(['w', 'Page may not reflect fall 2027 entry yet']);
   for (const t of conflictNotes(s.d.unclear)) W.push(['w', 'Conflicting dates: '+t]);
   W.push(...expReqW(s));
   const seats = /resident|Manitobans|Maritime|citizen|very unlikely/i.test(s.d.seats) ? s.d.seats : '';
   return '<article class="card school sc-c" id="s-'+s.id+'">'
-   + '<div class="sc-top"><div><h4>'+esc(s.name)+'</h4><p>'+esc(schLoc(s))+'</p></div>'
+   + '<div class="sc-top"><div><h4>'+esc(s.name)+'</h4><p>'+esc(GEO[s.id][0])+'</p></div>'
    + '<span class="badge '+b[0]+'">'+b[2]+esc(stLabel(r))+'</span></div>'
+   + (miss.length ? '<p class="sc-miss">'+I.x+'<span><b>Missing:</b> '+esc(miss.join(', '))+'</span></p>' : '')
    + warnHTML(W)
-   + (miss.length ? '<p class="sc-miss"><b>Missing:</b> '+esc(miss.join(', '))+'.</p>' : '')
    + '<ul class="sc-key">'+gpaKey(s, r)+dlKey(s)+(seats ? '<li><span>Seats</span><div>'+esc(seats)+'</div></li>' : '')+'</ul>'
    + detBtn(s)
    + '</article>';
@@ -75,18 +90,17 @@ function schoolBody(s, r){
    + '<div class="srcs">'+s.src.map(([t,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+I.ext+'</a>').join('')+'</div>'
    + '<div class="checked">Last checked '+esc(fmtDate(CHECKED[s.id]))+', from the school\u2019s own pages</div></div>';
 }
-const schLoc = s => { const l = (GEO[s.id] && GEO[s.id][0]) || s.prov || s.country; return String(s.prog||'').includes(l) ? s.prog : l+' \u00b7 '+s.prog; };
 const detBtn = s => '<button type="button" class="btn btn-outline sc-det" data-det="'+s.id+'" aria-haspopup="dialog">See details<span class="sr"> for '+esc(s.name)+'</span></button>';
 const missList = r => r.R.filter(x=>!x.rec && /part|miss|nolab/.test(x.s)).map(x=>x.l+(x.s==='nolab'?' (needs a lab)':x.s==='part'?' (partly)':''))
   .concat(r.gs==='miss' ? ['GPA'] : [], r.ys==='miss' ? ['Years of study'] : []);
 const conflictNotes = t => (String(t||'').match(/[^.]+\.(?=\s|$)/g)||[]).map(x=>x.trim()).filter(x=>/\bconflict|\bboth\b.+\band\b/i.test(x));
 // Required experiences that aren't logged yet stay visible on the card.
 const expReqW = s => expCompare(s).filter(c=>c.it.lv==='req' && c.st!=='met').map(c=>['w', c.it.h ? c.msg : EXT[c.it.t]+' is required. '+c.msg]);
-const warnHTML = W => W.length ? '<ul class="sc-warn">'+W.map(([k,t])=>'<li'+(k==='qc'?' class="qc"':'')+'>'+(k==='qc'?I.info:I.alert)+'<span>'+esc(t)+'</span></li>').join('')+'</ul>' : '';
+const warnHTML = W => W.length ? '<ul class="sc-warn">'+W.map(([k,t,opt,lab])=>'<li'+(k==='qc'?' class="qc"':'')+'>'+I.alert+'<span>'+esc(t)+(opt ? ' <a href="#courses" data-more-opt="'+opt+'">'+esc(lab)+'</a>' : '')+'</span></li>').join('')+'</ul>' : '';
 function gpaKey(s, r){
   const G = s.gpa, m = GM[s.id], cg = calcGPA(s, st), g = parseFloat(st.gpa), p = parseFloat(st.pct);
   let mine = null;
-  if (m.calc && cg.n) mine = cg.gpa.toFixed(2)+' by '+m.short+'\u2019s method';
+  if (m.calc && cg.n) mine = cg.gpa.toFixed(2);
   else if (G.none || G.cr) mine = '';
   else if (G.pctOnly) mine = !isNaN(p) ? p+'% average' : null;
   else if (!isNaN(p) && G.pct) mine = p+'% average';
@@ -94,13 +108,13 @@ function gpaKey(s, r){
   const cls = r.gs==='miss' ? 'k-bad' : (r.gs==='met'||r.gs==='approx') ? 'k-ok' : '';
   return '<li class="'+cls+'"><span>GPA</span><div>'+(mine===''
     ? '<b>'+esc(G.t)+'</b>'
-    : '<b>'+esc(mine===null ? 'Not entered yet' : mine)+'</b><small>'+(r.gs==='miss' ? 'Below the minimum. ' : r.gs==='met' ? 'Meets the minimum. ' : r.gs==='approx' ? 'Likely meets. ' : '')+esc(G.t)+'</small>')+'</div></li>';
+    : '<b>'+(mine===null ? (m.calc ? '<a href="#courses">Add your grades</a>' : '<a href="#courses" data-more-opt="'+(G.pctOnly ? 'pct' : 'gpa')+'">Add your '+(G.pctOnly ? 'average' : 'GPA')+'</a>') : esc(mine)+(r.gs==='miss' ? ', below the minimum' : r.gs==='met' ? ', meets the minimum' : r.gs==='approx' ? ', likely meets it' : ''))+'</b><small>'+esc(G.t)+'</small>')+'</div></li>';
 }
 const nextDl = s => { const t = todayD(), L = DL.filter(x=>x && x.s===s.id);
   return {up: L.filter(x=>x.d && pd(x.e||x.d) >= t).sort((a,b)=>a.d.localeCompare(b.d))[0], un: L.filter(x=>!x.d)}; };
 function dlKey(s){
   const nd = nextDl(s); let v, cls = '', sm = '';
-  if (nd.up){ v = dlWhen(nd.up)+': '+nd.up.t; if (nd.un.length) sm = nd.un.length+' more date'+(nd.un.length>1?'s':'')+' without a confirmed year'; }
+  if (nd.up){ v = dlWhen(nd.up)+': '+nd.up.t; if (nd.un.length) sm = nd.un.length+' more date'+(nd.un.length>1?'s':'')+' not confirmed'; }
   else if (nd.un.length){ const x = nd.un[0]; v = x.when+': '+x.t; cls = 'k-warn'; sm = 'Year not confirmed'+(nd.un.length>1 ? ', plus '+(nd.un.length-1)+' more date'+(nd.un.length>2?'s':'')+' like this' : ''); }
   else if (s.nodates || s.pending) return '';
   else v = 'No upcoming dates in this guide';

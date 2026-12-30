@@ -10,7 +10,7 @@ try { const v = JSON.parse(localStorage.getItem('pdg-map')||'null'); if (v && v.
 const saveMap = () => { try { localStorage.setItem('pdg-map', JSON.stringify(mapSt)); } catch(e){} };
 const isOn = c => !!mapSt.on[c];
 const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-const KLAB = {match:'You match', check:'Matches, with notes', gaps:'Has gaps', qc:'Not eligible yet (Quebec college route)', intl:'Abroad: not scored here, see the card'};
+const KLAB = {match:'You match', check:'Matches, with notes', gaps:'Has gaps', qc:'Quebec college needed', intl:'Abroad, not scored'};
 function pinStat(s){
   if (!s.country){ const r = results.find(x=>x.s.id===s.id)?.r; return r ? {k:r.state, t:stLabel(r)} : {k:'gaps', t:''}; }
   return {k:'intl', t:s.pending ? 'Details not yet confirmed, see the card' : 'Not scored here, see the card'};
@@ -308,7 +308,7 @@ function openPop(id, from){
   $('mapPop').innerHTML = '<button type="button" class="pop-x" data-popx aria-label="Close">'+I.x+'</button>'
     + '<h4 id="popH" tabindex="-1">'+esc(s.name)+'</h4><p>'+esc(g[0]+', '+cOf(s))+'</p>'
     + '<span class="badge pk-'+ps.k+'"><i class="dot d-'+ps.k+'"></i>'+esc(ps.t)+'</span>'
-    + '<button type="button" class="btn btn-primary" data-card="'+id+'">See full card</button>';
+    + '<button type="button" class="btn btn-primary" data-card="'+id+'">See card</button>';
   $('mapPop').hidden = false;
   if (from) $('popH').focus();
 }
@@ -323,7 +323,8 @@ function goCard(id){
   const s = SBY[id]; closePop(); popCloseAll(true);
   if (!isOn(cOf(s))){ mapSt.on[cOf(s)] = true; saveMap(); }
   if (!s.country && filter!=='all'){ filter='all'; for (const t of $('tabs').children) t.setAttribute('aria-selected', t.dataset.f==='all'); }
-  drawResults();
+  if (s.country) grpOpen.add(s.country);
+  setSchView('list'); drawResults();
   if (curPage!=='schools'){ pendingCard = id; window.location.hash = 'schools'; } else showCard(id);
 }
 function showCard(id){
