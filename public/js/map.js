@@ -142,7 +142,7 @@ function drawFlat(){
 function tintFlat(){ document.querySelectorAll('#landG .land').forEach(p=>p.classList.toggle('app', isOn(p.dataset.cn) && HAS(p.dataset.cn))); }
 function setVB(to){
   const svg=$('flatSvg'); if (!svg) return;
-  const from = vb.slice(), t0 = performance.now(), dur = RM() ? 0 : 450;
+  const from = vb.slice(), t0 = performance.now(), dur = RM() ? 0 : 400;
   const step = now => { const t = dur ? Math.min(1,(now-t0)/dur) : 1, e = t*(2-t);
     vb = from.map((a,i)=>a+(to[i]-a)*e); svg.setAttribute('viewBox', vb.join(' ')); $('pinG').innerHTML = flatPins();
     if (t<1) requestAnimationFrame(step); };

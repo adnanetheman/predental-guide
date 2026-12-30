@@ -59,6 +59,7 @@ A new school needs an entry in its schools file and in `school-locations.js`. A 
 
 ## Keeping it simple
 
+- Animations are short (0.15 to 0.4 seconds), never loop, and turn off for anyone who has “reduce motion” on. They're in `js/motion.js` and at the end of `css/styles.css`.
 - Each page has a title, one sentence and one dark button. Everything else is a light button or a link.
 - Green, amber and red are only for status. Everything else is neutral.
 - Long explanations go in a folded section, like “Learn more”.

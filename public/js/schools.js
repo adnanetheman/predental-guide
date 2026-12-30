@@ -11,6 +11,7 @@ function setSchView(v){
   for (const b of $('svTabs').children) b.setAttribute('aria-pressed', b.dataset.sv===v);
   if (map && mode==='globe' && G){ const m = $('mapView'); G.width(m.clientWidth).height(m.clientHeight); }
   if (map && mode==='flat' && $('pinG')) $('pinG').innerHTML = flatPins();
+  if (!map) showChanges();
 }
 $('svTabs').addEventListener('click', e=>{ const b = e.target.closest('[data-sv]'); if (b) setSchView(b.dataset.sv); });
 function drawResults(){
@@ -42,6 +43,7 @@ function drawResults(){
   drawExpGuide();
   drawUoGpa(E);
   if (typeof POP!=='undefined' && POP && POP.kind==='school') popRender();
+  showChanges();
 }
 function stLabel(r){ return r.state==='gaps' ? (r.gaps+' gap'+(r.gaps>1?'s':'')) : BADGE[r.state][1]; }
 

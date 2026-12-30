@@ -4,10 +4,13 @@ const shuffle = a => { const b = a.slice(); for (let i=b.length-1; i>0; i--){ co
 const fmtT = s => Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 // Timers keep time from the clock, so they stay right if the phone screen sleeps.
 const TIMERS = {};
-function timerHTML(id, secs, label){ return '<div class="ptimer" id="tm-'+id+'" data-secs="'+secs+'"><span class="pt-l">'+esc(label)+'</span><b class="pt-v" role="timer" aria-live="off">'+fmtT(secs)+'</b><button type="button" class="btn btn-outline sm" data-tm="'+id+'">Start</button><button type="button" class="btn btn-ghost sm" data-tmr="'+id+'">Reset</button></div>'; }
+function timerHTML(id, secs, label){ return '<div class="ptimer" id="tm-'+id+'" data-secs="'+secs+'"><span class="pt-l">'+esc(label)+'</span><svg class="pt-r" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle class="pt-a" cx="20" cy="20" r="17" pathLength="100"/></svg><b class="pt-v" role="timer" aria-live="off">'+fmtT(secs)+'</b><button type="button" class="btn btn-outline sm" data-tm="'+id+'">Start</button><button type="button" class="btn btn-ghost sm" data-tmr="'+id+'">Reset</button></div>'; }
+// The ring shows the share of time left.
+const tmRing = (el, left) => { el.querySelector('.pt-a').style.strokeDashoffset = 100 - 100*left/el.dataset.secs; };
 function tmTick(id){
   const t = TIMERS[id], el = $('tm-'+id); if (!t || !el){ if (t) clearInterval(t.iv); delete TIMERS[id]; return; }
   const left = Math.max(0, Math.ceil((t.end - Date.now())/1000)); el.querySelector('.pt-v').textContent = fmtT(left);
+  tmRing(el, Math.max(0, (t.end - Date.now())/1000));
   if (!left){ clearInterval(t.iv); delete TIMERS[id]; el.classList.add('done'); el.querySelector('[data-tm]').textContent = 'Start'; el.querySelector('.pt-v').setAttribute('aria-live','polite'); el.querySelector('.pt-v').textContent = 'Time\u2019s up'; el.dispatchEvent(new CustomEvent('timeup', {bubbles:true})); }
 }
 function tmToggle(id){
@@ -17,7 +20,7 @@ function tmToggle(id){
   el.classList.remove('done'); el.querySelector('.pt-v').setAttribute('aria-live','off');
   TIMERS[id] = {end:Date.now()+left*1000, iv:setInterval(()=>tmTick(id), 250)}; b.textContent = 'Pause'; tmTick(id);
 }
-function tmReset(id){ const el = $('tm-'+id); if (TIMERS[id]){ clearInterval(TIMERS[id].iv); delete TIMERS[id]; } if (!el) return; delete el.dataset.left; el.classList.remove('done'); el.querySelector('.pt-v').textContent = fmtT(+el.dataset.secs); el.querySelector('[data-tm]').textContent = 'Start'; }
+function tmReset(id){ const el = $('tm-'+id); if (TIMERS[id]){ clearInterval(TIMERS[id].iv); delete TIMERS[id]; } if (!el) return; tmRing(el, +el.dataset.secs); delete el.dataset.left; el.classList.remove('done'); el.querySelector('.pt-v').textContent = fmtT(+el.dataset.secs); el.querySelector('[data-tm]').textContent = 'Start'; }
 const tmClear = root => { for (const id of Object.keys(TIMERS)) if (!document.getElementById('tm-'+id) || root.contains(document.getElementById('tm-'+id))){ clearInterval(TIMERS[id].iv); delete TIMERS[id]; } };
 document.addEventListener('visibilitychange', ()=>{ for (const id of Object.keys(TIMERS)) tmTick(id); });
 // practice state

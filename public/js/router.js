@@ -22,6 +22,9 @@ function route(first){
   if (pg==='schools' && mode==='flat' && $('pinG')) $('pinG').innerHTML = flatPins();
   if (card){ showCard(card); setTimeout(()=>showCard(card), 80); }
   jgSoon();
+  if (pg!=='home') document.documentElement.classList.add('intro-done'); // the Home intro plays once
+  if (changed && !first) fadePage(document.querySelector('.page[data-page="'+pg+'"]'));
+  showChanges();
 }
 addEventListener('hashchange', ()=>route(false));
 document.addEventListener('click', e=>{ const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href')==='#'+curPage){ e.preventDefault(); window.scrollTo?.({top:0, left:0, behavior:'instant'}); } });
