@@ -1,0 +1,65 @@
+name: Source check
+
+# Visits the official pages behind the site's data and opens an issue if something changed.
+# What to do with the issue: REVIEW.md. How it works: scripts/check-sources.mjs.
+
+on:
+  schedule:
+    # Mondays, 11:17 UTC: 7:17 a.m. in Toronto in summer, 6:17 a.m. in winter.
+    - cron: '17 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read   # to download last week's fingerprints
+  issues: write   # to open the issue
+
+concurrency:
+  group: source-check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the PDF reader
+        run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils
+
+      - name: Get the last run's fingerprints
+        run: |
+          run=$(gh api "repos/$GH_REPO/actions/artifacts?name=source-fingerprints&per_page=100" \
+            --jq '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == "main")] | sort_by(.created_at) | last | .workflow_run.id // empty')
+          if [ -n "$run" ]; then
+            gh run download "$run" -n source-fingerprints -D last
+          else
+            echo "No earlier run found, so this one sets the starting point."
+          fi
+
+      - name: Visit the pages
+        run: node scripts/check-sources.mjs --state last/state.json --out report
+
+      - name: Show the result
+        run: cat report/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open an issue if something changed
+        run: |
+          if [ -f report/title.txt ]; then
+            gh issue create --title "$(cat report/title.txt)" --body-file report/issue.md
+          else
+            echo "Nothing changed."
+          fi
+
+      # Saved last, so a run that couldn't report its changes finds them again next time.
+      - name: Save the fingerprints for next week
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: source-fingerprints
+          path: report/state.json
+          retention-days: 90
