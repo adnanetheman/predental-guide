@@ -1,1 +1,81 @@
-# predental-guide
+# Predental Guide
+
+A website for students applying to dental school. You enter your courses and GPA, and it shows which Canadian dental schools you match and what's missing at the rest. It also covers accredited schools abroad, deadlines, admission tests, an experience log and short practice questions.
+
+It's a plain website: HTML, CSS and JavaScript, with no build step, accounts or database. What students enter is saved only in their own browser.
+
+## How the files are organized
+
+Everything visitors can load is in `public/`.
+
+| Where | What's in it |
+| --- | --- |
+| `public/index.html` | The text and layout of every page, including the changelog |
+| `public/privacy.html` | The Privacy page |
+| `public/css/styles.css` | Colours, spacing and layout |
+| `public/data/` | School, course, deadline and test data. **Most updates happen here.** |
+| `public/js/` | How the site works, about one file per page or feature |
+| `public/images/`, `favicon.*`, `apple-touch-icon.png` | Share preview image and icons |
+| `public/fonts/`, `public/vendor/` | Fonts and the 3D globe library, kept here so nothing loads from other sites |
+| `vercel.json` | Hosting settings |
+
+The scripts are listed at the bottom of `index.html`: data first, then the app. They share names, so keep that order.
+
+## How to update the school data
+
+| To change | Edit |
+| --- | --- |
+| A Canadian school's requirements, GPA or sources | `data/schools-canada.js` |
+| A school abroad, or the exchange rates | `data/schools-abroad.js` |
+| A deadline | `data/deadlines.js` |
+| Which tests a school takes, or study resources | `data/tests.js` |
+| What a school says about experiences | `data/experiences.js` |
+| How a Canadian school calculates GPA | `data/gpa-methods.js` |
+| uOttawa courses | `data/uottawa-courses.js` |
+| uOttawa programs | `data/uottawa-programs.js` |
+| Practice questions | `data/practice-questions.js` |
+| Pin locations on the globe | `data/school-locations.js` |
+
+1. Find the school by its short id, like `toronto` or `ubc`. The same id is used in every data file.
+2. Change only the text between the quotes. Keep the quotes, commas and brackets. Inside a value, write an apostrophe as `’`, because a straight `'` ends the text.
+3. Update the checked date. For Canadian schools it's `CHECKED`, at the bottom of `data/schools-canada.js`. Other data files have a line ending in `_CHECKED`.
+4. If the change is worth telling students about, add it to the changelog in `index.html`.
+
+### Example: a deadline
+
+```js
+{s:'dal', t:'Applications open', d:'2026-07-15'},
+```
+
+`s` is the school, `t` is the text and `d` is the date (year-month-day). For a period, add `e` for the last day. If the year isn't confirmed, use `when:'May'` and explain why in `w`, instead of `d`. It then shows without a calendar option.
+
+### Adding a school
+
+A new school needs an entry in its schools file and in `school-locations.js`. A Canadian one also needs entries in `CHECKED`, `gpa-methods.js` and `experiences.js`. The "10 Canadian schools" wording is typed directly in `index.html` and `js/schools.js`, so update it there too.
+
+## Publishing changes
+
+Vercel publishes this repository automatically.
+
+- **Push to `main`:** the live site updates in about a minute.
+- **Push to any other branch:** Vercel makes a separate preview link. Check it, then merge into `main`.
+
+If a change breaks something, open the project on Vercel, go to Deployments, and use Instant Rollback to bring back the previous version.
+
+## Seeing it on your own computer
+
+Opening `index.html` by double-clicking won't work. With [Node.js](https://nodejs.org) installed, run this in the project folder and open the address it shows:
+
+```bash
+npx serve public
+```
+
+## Changing the site address
+
+The share preview needs the full address. If the site moves to its own domain, replace the old address at the top of `index.html` and `privacy.html`.
+
+## Credits
+
+- Map outlines: [Natural Earth](https://www.naturalearthdata.com/), through world-atlas
+- Globe: [globe.gl](https://github.com/vasturiano/globe.gl) (MIT licence)
+- Fonts: Figtree and Inter Tight (SIL Open Font License)

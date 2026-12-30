@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predental Guide</title>
+<meta name="description" content="Check your courses and GPA against every Canadian dental school, see what’s missing, and find deadlines, tests and accredited schools abroad.">
+<meta name="theme-color" content="#fffdf9">
+<link rel="canonical" href="https://predental-guide.vercel.app/">
+
+<!-- Share preview. These addresses must be complete: change them if the site moves to another domain. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Predental Guide">
+<meta property="og:title" content="Predental Guide">
+<meta property="og:description" content="Check your courses and GPA against every Canadian dental school, see what’s missing, and find deadlines, tests and accredited schools abroad.">
+<meta property="og:url" content="https://predental-guide.vercel.app/">
+<meta property="og:image" content="https://predental-guide.vercel.app/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Predental Guide: know which dental schools you match.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>10 Canadian schools, 29 abroad</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 6v6l4 2"/></svg>Checked against official pages, Dec 20, 2026</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Your courses stay in your browser</span>
+</div></div>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#home" aria-label="Predental Guide home"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.4 4.6 2 7.5.6 2.8 1 6 2.6 6 1.8 0 1.6-5 4.4-5s2.6 5 4.4 5c1.6 0 2-3.2 2.6-6 .6-2.9 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg></i>Predental Guide</a>
+  <div class="navlinks" role="navigation" aria-label="Pages"><a href="#home" data-pg="home">Home</a><a href="#courses" data-pg="courses">My courses</a><a href="#experiences" data-pg="experiences">Experiences</a><a href="#schools" data-pg="schools">Schools</a><a href="#deadlines" data-pg="deadlines">Deadlines</a><a href="#tests" data-pg="tests">Tests</a><a href="#about" data-pg="about">About</a></div>
+  <a class="btn btn-primary nav-cta" href="#courses">Check my courses</a>
+</div></nav>
+
+<main id="top">
+<div class="page" data-page="home">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Know which dental schools you match.</h1>
+    <p class="lede">Enter your courses and GPA. See every Canadian dental school you qualify for, and exactly what's still missing at the rest. Then browse schools abroad whose degrees count for licensure in Canada.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#courses">Check my courses <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-outline" href="#schools">Browse the schools</a>
+    </div>
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Prerequisites, labs, GPA and years</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A source link for every school</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Unclear rules flagged, never guessed</span>
+    </div>
+  </div>
+  <div class="card summary" aria-live="polite">
+    <div class="sum-top">
+      <div><div class="sum-big" id="sumBig">0<small>of 10</small></div><div class="sum-cap" id="sumCap">Canadian schools you match</div></div>
+      <a class="btn btn-outline" href="#courses">Edit</a>
+    </div>
+    <div class="ex-banner" id="exTop" hidden><span>Example student, not your results</span><button type="button" class="btn btn-outline" data-clear-ex>Clear example</button></div>
+    <p class="sum-empty" id="sumEmpty">Add your courses and GPA to see where you stand. Nothing is filled in yet.</p>
+    <div class="sum-split" id="sumSplit" aria-hidden="true"></div>
+    <ul class="sum-list" id="sumList"></ul>
+    <div class="cta" id="sumTry" style="margin-top:14px"><a class="btn btn-primary" href="#courses">Add my courses</a><button type="button" class="btn btn-outline" data-try-ex>Try an example</button></div>
+    <a class="exp-sum" id="expSum" href="#experiences">No experiences logged yet. <span>Log experiences</span></a>
+  </div>
+</div></section>
+<section class="tiles-sec" aria-label="Pages"><div class="wrap tiles">
+<a class="tile" href="#courses"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></i><b>My courses</b><span>Load your program, add courses, grades and terms.</span></a><a class="tile" href="#schools"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></i><b>Schools</b><span>The globe and every school card, with what you match.</span></a><a class="tile" href="#deadlines"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><b>Deadlines</b><span>Every date, soonest first, saved to your calendar.</span></a><a class="tile" href="#about"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></i><b>About</b><span>Where the data comes from and what to watch for.</span></a>
+</div></section>
+</div>
+
+<div class="page" data-page="courses" hidden>
+<section class="band" id="checker"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Your courses, every school.</h2><p>Count each full-year course as 1, and each one-term course as 0.5. Results update as you go.</p></div>
+  </div>
+  <div class="card uo-gpa" id="uoGpa" aria-live="polite"></div>
+  <div class="grid">
+    <form class="card inputs" id="form" autocomplete="off">
+      <div class="in-head"><h3>Your record</h3>
+        <div><button type="button" class="btn btn-ghost" id="exBtn" data-try-ex>Try an example</button><button type="button" class="btn btn-ghost" id="clrBtn">Clear all</button></div>
+      </div>
+      <div class="fields">
+        <div class="field"><label for="gpa">Cumulative GPA</label><input class="input" id="gpa" type="number" inputmode="decimal" step="0.01" min="0" max="4.3" placeholder="3.80"><small>On a 4.0 scale. Used where a school’s own method can’t be calculated from your grades.</small></div>
+        <div class="field"><label for="pct">Average %</label><input class="input" id="pct" type="number" inputmode="decimal" step="0.1" min="0" max="100" placeholder="Optional"><small>Some schools use a percentage</small></div>
+      </div>
+      <div class="fields" style="grid-template-columns:minmax(0,1fr)">
+        <div class="field"><label for="yrs">Full-time university years done by entry</label>
+          <select class="select" id="yrs"><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years, or a bachelor's degree</option></select>
+        </div>
+      </div>
+      <div class="sw-row"><div><b id="decLbl">I have a Quebec science DEC</b><span>College (CEGEP) diploma in sciences. Montréal and Laval ask for these courses.</span></div><button type="button" class="switch" role="switch" id="dec" aria-checked="false" aria-labelledby="decLbl"></button></div>
+      <div class="label-row"><b>Load my uOttawa program</b><span>Adds its compulsory courses</span></div>
+      <div class="loadp" id="loadp">
+        <div class="lp-now" id="lpNow" hidden><p id="lpNowTxt"></p><button type="button" class="btn btn-outline" id="lpChange">Change</button></div>
+        <div id="lpForm">
+        <div class="fields">
+          <div class="field"><label for="lpProg">Program</label><select class="select" id="lpProg"></select></div>
+          <div class="field"><label for="lpCoh">Requirements</label><select class="select" id="lpCoh"></select></div>
+        </div>
+        <p class="lp-src" id="lpSrc"></p>
+        <fieldset class="lp-years" id="lpYears"><legend>Years you finished or are taking</legend></fieldset>
+        <div class="lp-row"><button type="button" class="btn btn-primary" id="lpAdd">Add these courses</button><button type="button" class="btn btn-ghost" id="lpKeep" hidden>Keep what I loaded</button></div>
+        <div class="lp-ask" id="lpAsk" hidden></div>
+        </div>
+        <p class="lp-msg" id="lpMsg" role="status"></p>
+        <div class="lp-choices" id="lpChoices"></div>
+      </div>
+      <div class="label-row"><b id="pickLbl">uOttawa courses</b><span>Search by code or name</span></div>
+      <div class="picker">
+        <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="input" id="cq" type="search" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" aria-labelledby="pickLbl" aria-describedby="cqHint" placeholder="Try BCH 2333 or statistics" autocomplete="off" enterkeyhint="search">
+        <ul class="opts" id="opts" role="listbox" aria-label="Matching uOttawa courses" hidden></ul>
+      </div>
+      <p class="cq-hint" id="cqHint">To add several at once, paste or type codes separated by commas or spaces, like BIO 1130, CHM 1311, BCH 2333, then press Enter.</p>
+      <p class="lp-msg cq-msg" id="cqMsg" role="status"></p>
+      <div class="picked" id="picked"></div>
+      <div id="xcs"></div>
+      <button type="button" class="btn btn-ghost" id="xAdd" aria-haspopup="dialog" style="padding-left:0;margin-bottom:6px">+ Add a university course that isn’t in this list</button>
+      <p class="cat-src" style="margin-bottom:8px">Add a grade and term to each course to see your GPA calculated the way each school does it. A course you add with the button above counts toward your GPA only, not toward school requirements.</p>
+      <p class="cat-src">Course details come from uOttawa’s official catalogue: the <a href="https://catalogue.uottawa.ca/en/courses/" target="_blank" rel="noopener">2026-2027 catalogue</a> and the <a href="https://catalogue.uottawa.ca/archive/2025-2026/en/courses/" target="_blank" rel="noopener">2025-2026 catalogue</a>, both checked December 19, 2026 (courses added for the Biology, Biochemistry, Biopharmaceutical Science, Human Kinetics, Nutrition and Psychology programs on December 20). Each course is sorted by what it covers, not its subject code. Use the pencil to change how a course counts.</p>
+      <div class="label-row"><b>Courses from other schools</b><span>Count by category</span></div>
+      <div class="courses" id="courses"></div>
+      <p class="in-foot">Saved in this browser only. Course matches are a guide: each school decides which courses count, so check the details on its card.</p>
+    </form>
+    <div class="to-schools"><a class="btn btn-primary" href="#schools">See your schools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span>Results update as you go, on Home, Schools and Deadlines.</span></div>
+  </div>
+</div></section>
+</div>
+
+<div class="page" data-page="schools" hidden>
+<section class="map-sec" id="map"><div class="wrap">
+  <div class="sec-head"><div><h2>Every school, on one globe.</h2><p>A pin for each school whose dentistry degree is recognized for licensure in Canada, coloured by how you match. Tap a country or a region button to zoom in, a pin to see the school, or a numbered pin to see the schools grouped there.</p></div></div>
+  <div class="map-grid">
+    <div class="map-stage">
+      <div class="map-view flat" id="mapView" aria-hidden="true"></div>
+      <div class="map-status" id="mapStatus" role="status" aria-live="polite"></div>
+      <button type="button" class="btn btn-outline sm map-back" id="mapBack" hidden>Back to world</button>
+      <div class="map-regions" id="mapRegions" role="group" aria-label="Jump to a region"><button type="button" class="btn btn-outline sm" data-rg="na" aria-pressed="false">North America</button><button type="button" class="btn btn-outline sm" data-rg="eu" aria-pressed="false">Europe</button><button type="button" class="btn btn-outline sm" data-rg="anz" aria-pressed="false">Australia and New Zealand</button></div>
+      <div class="map-pop" id="mapPop" role="region" aria-labelledby="popH" hidden></div>
+    </div>
+    <aside class="map-side" aria-label="Map controls">
+      <h3>Countries</h3>
+      <div id="ctyB" class="cty"></div>
+      <h3>Legend</h3>
+      <ul class="legend" id="legend"></ul>
+      <div class="tabs map-mode" role="group" aria-label="Map style"><button type="button" data-mv="globe" aria-pressed="false">3D globe</button><button type="button" data-mv="flat" aria-pressed="false">Flat map</button></div>
+      <p class="checked" id="mapNote" style="margin:0"></p>
+    </aside>
+  </div>
+  <button type="button" class="more map-list-btn" id="mapListBtn" aria-expanded="false" aria-controls="mapList"><span id="mapListT">List of every school on the map</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="map-list" id="mapList" hidden></div>
+</div></section>
+<section class="band sch-band"><div class="wrap">
+    <div id="schools">
+      <div class="prompt" id="schPrompt" hidden><span>No courses entered yet, so every school shows what you’re missing.</span><a class="btn btn-primary sm" href="#courses">Add my courses</a></div>
+      <div class="schools-head"><h3 id="schoolsH">Canadian dental schools</h3>
+        <div class="tabs" role="tablist" aria-label="Filter schools" id="tabs">
+          <button type="button" role="tab" data-f="all" aria-selected="true">All</button>
+          <button type="button" role="tab" data-f="match" aria-selected="false">You match</button>
+          <button type="button" role="tab" data-f="gaps" aria-selected="false">Gaps</button>
+        </div>
+      </div>
+      <p class="cty-now" id="ctyNow"></p>
+      <div class="ex-banner" id="exMid" hidden><span>Example student, not your results</span><button type="button" class="btn btn-outline" data-clear-ex>Clear example</button></div>
+      <p class="intl-note" id="intlNote" hidden>Only general dentistry programs that the Commission on Dental Accreditation of Canada (CDAC) treats as accredited for licensure in Canada, which includes US programs accredited by CODA. US schools are listed only if they take Canadian or international applicants and accept the Canadian DAT or publish at least 3 such admits a year. These cards list each school’s own rules; the checker above scores Canadian schools only, because these schools use different grade scales and entry routes.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+</div></section>
+</div>
+
+<div class="page" data-page="experiences" hidden>
+<section class="dl-sec exp-sec" id="experiences"><div class="wrap">
+  <div class="sec-head"><div><h2>Your experiences, and what to aim for.</h2><p>Log your shadowing, volunteering and other experiences, and see what each school in this guide asks for. Your log stays in this browser, like your courses.</p></div></div>
+  <details class="exp-guide card" id="expGuide" open>
+    <summary><span class="eg-t">What to aim for</span><span class="eg-r">About a two-minute read. Tap to hide or show.</span></summary>
+    <div class="eg-body">
+      <p class="eg-lede">Dental schools look at more than grades. Below are the experiences schools mention most, what each school in this guide says about them, and what students suggest. No number of hours guarantees admission: schools weigh experiences alongside grades, tests and interviews, and most schools here set no minimum.</p>
+      <p class="cty-now" id="expCty"></p>
+      <div class="eg-types" id="expTypes"></div>
+      <h3>Quality over quantity</h3>
+      <p class="checked" style="margin:0 0 8px">From what the schools’ own pages say they value.</p>
+      <ul class="eg-tips" id="expTips"></ul>
+      <div class="eg-adv">
+        <h3>Student advice, not official requirements</h3>
+        <p>Common advice from students and applicants in blogs, forums and dental school Q&amp;As. It isn’t from the schools, some of it is a few years old, and none of it is a rule.</p>
+        <ul id="expAdvice"></ul>
+      </div>
+    </div>
+  </details>
+  <div class="exp-log">
+    <div class="exp-right">
+      <div class="exp-hd"><h3>Your log</h3><button type="button" class="btn btn-primary" id="expAddBtn" aria-haspopup="dialog">+ Add experience</button></div>
+      <div id="expTotals" aria-live="polite"></div>
+      <div class="ex-undo" id="expUndo" role="status" hidden></div>
+      <ul class="ex-list" id="expList" tabindex="-1"></ul>
+      <p class="checked">Saved in this browser only. Each school card shows how your totals compare with what that school asks for.</p>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<div class="page" data-page="deadlines" hidden>
+<section class="dl-sec" id="deadlines"><div class="wrap">
+  <div class="sec-head"><div><h2>Deadlines, soonest first.</h2><p>Every date already in the school data, with its source. Always confirm dates on the school's official page.</p></div></div>
+  <div class="dl-tools">
+    <div class="tabs" role="group" aria-label="Which schools" id="dlTabs">
+      <button type="button" data-df="all" aria-pressed="true">All schools</button>
+      <button type="button" data-df="match" aria-pressed="false">Schools I match</button>
+      <button type="button" data-df="pick" aria-pressed="false">Pick schools</button>
+    </div>
+  </div>
+  <div class="dl-pick" id="dlPick" hidden></div>
+  <div class="dl-grid">
+    <div>
+      <ul class="dl-list" id="dlList"></ul>
+      <h3 class="dl-h" id="dlWarnH">Check these on the school's page</h3>
+      <p class="checked" id="dlWarnP" style="margin:0 0 8px">These dates are unclear or conflict, so they aren't added to your calendar.</p>
+      <ul class="dl-warn" id="dlWarn"></ul>
+    </div>
+    <aside class="dl-cal" aria-labelledby="calH">
+      <h3 id="calH">Add to calendar</h3>
+      <p id="calCount"></p>
+      <p>The file works with Google Calendar, Apple Calendar and Outlook, with a reminder two weeks before each date.</p>
+      <button type="button" class="btn btn-primary" id="calBtn">Add to calendar</button>
+      <p class="dl-confirm" style="margin-top:12px">Always confirm dates on the school's official page.</p>
+      <div class="dl-fb" id="calFb" hidden></div>
+    </aside>
+  </div>
+</div></section>
+</div>
+
+<div class="page" data-page="tests" hidden>
+<section class="dl-sec tests-sec" id="tests"><div class="wrap">
+  <div class="sec-head"><div><h2>Admissions tests, in plain English.</h2><p>Casper, the Canadian DAT and the American DAT: what each one is, which schools in this guide use it, and where to study. Every test fact comes from the test's official pages, checked December 20, 2026.</p></div></div>
+  <p class="tst-aff">Predental Guide isn’t affiliated with Acuity Insights, the Canadian Dental Association or the American Dental Association. Test names are used only to say which test is meant. No test questions or materials are copied here.</p>
+  <div class="tst-jump" role="navigation" aria-label="Tests on this page"><a class="chip" href="#tests-casper">Casper</a><a class="chip" href="#tests-cdat">Canadian DAT</a><a class="chip" href="#tests-adat">American DAT</a><a class="chip" href="#tests-compare">How the two DATs differ</a><a class="chip" href="#tests-mmi">MMI interviews</a></div>
+  <div id="testsBody"></div>
+  <section class="tst card" id="tests-compare" aria-labelledby="th-compare">
+    <div class="tst-head"><h3 id="th-compare">How the Canadian and American DAT differ</h3><p>From the CDA’s and the ADA’s 2026 candidate guides, checked December 20, 2026.</p></div>
+    <div class="tst-tbl"><table>
+      <thead><tr><th scope="col"><span class="sr">Topic</span></th><th scope="col"><a href="#tests-cdat">Canadian DAT</a></th><th scope="col"><a href="#tests-adat">American DAT</a></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Run by</th><td>Canadian Dental Association</td><td>American Dental Association</td></tr>
+        <tr><th scope="row">Natural sciences</th><td>Biology and General Chemistry: 70 questions, 60 minutes</td><td>Biology, General Chemistry and Organic Chemistry: 100 questions, 90 minutes</td></tr>
+        <tr><th scope="row">Organic Chemistry</th><td>Not included</td><td>30 questions, in Natural Sciences</td></tr>
+        <tr><th scope="row">Perceptual Ability</th><td>90 questions, 60 minutes</td><td>90 questions, 60 minutes</td></tr>
+        <tr><th scope="row">Reading Comprehension</th><td>50 questions, 60 minutes (English test only)</td><td>50 questions, 60 minutes</td></tr>
+        <tr><th scope="row">Quantitative Reasoning</th><td>Not included</td><td>40 questions, 45 minutes</td></tr>
+        <tr><th scope="row">Total time</th><td>3 hours 50 minutes</td><td>5 hours 15 minutes</td></tr>
+        <tr><th scope="row">Score scale</th><td>1 to 30</td><td>200 to 600</td></tr>
+        <tr><th scope="row">Language</th><td>English or French</td><td>Not stated on the ADA pages checked</td></tr>
+        <tr><th scope="row">Fee</th><td>$585 CAD (2026)</td><td>$580 USD</td></tr>
+        <tr><th scope="row">Where</th><td>Prometric centres, booked within a 6-month window</td><td>Prometric centres in the US, its territories and some Canadian locations, not Quebec</td></tr>
+      </tbody>
+    </table></div>
+    <div class="srcs" style="margin-top:12px"><a href="https://media.cda-adc.ca/legacy-assets/_files/becoming/dat/documents/DAT_Candidate_Guide.pdf" target="_blank" rel="noopener noreferrer">CDA: DAT Candidate Guide</a><a href="https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/education/2026_dat_candidate_guide.pdf" target="_blank" rel="noopener noreferrer">ADA: 2026 DAT Candidate Guide</a></div>
+  </section>
+  <section class="tst card" id="tests-mmi" aria-labelledby="th-mmi">
+    <div class="tst-head"><h3 id="th-mmi">MMI: multiple mini interviews</h3><p>How this interview format works, and which schools in this guide use it.</p></div>
+    <p class="eg-lede" style="margin-top:14px">A multiple mini interview (MMI) is a series of short stations instead of one long interview. At each station you get a scenario or question, a short time to read it and think, and then a set time to answer, often to a different interviewer at each station. Then you move on to the next one. Saskatchewan, for example, says applicants get a question at each station and two minutes to read it and prepare. Timing and the number of stations vary by school, so check each school’s page.</p>
+    <div class="mmi-cmp"><div><b>MMI</b>Several short stations, each with its own prompt and interviewer. Each station is a fresh start, so one weak answer doesn’t carry over.</div><div><b>Panel interview</b>One longer conversation with a small group of interviewers together, who take turns asking questions, often about you and your experiences.</div></div>
+    <p class="checked" style="margin:8px 0 0">Source for the Saskatchewan example: <a href="https://admissions.usask.ca/dentistry.php" target="_blank" rel="noopener">Dentistry admissions</a>, checked December 22, 2026.</p>
+    <h4>Schools in this guide that use an MMI</h4>
+    <div id="mmiSchools"></div>
+    <div class="prac-l"><div><b>MMI practice</b><p>Three prompts with a think timer and an answer timer. Nothing is scored.</p></div><button type="button" class="btn btn-primary" data-pracopen="mmi" aria-haspopup="dialog">Start practice</button></div>
+  </section>
+
+</div></section>
+</div>
+
+<div class="page" data-page="about" hidden>
+<section class="data" id="data"><div class="wrap data-grid">
+  <div>
+    <h2>Straight from the schools.</h2>
+    <p>Every requirement here comes from the school's own admissions pages, checked on December 19, 2026. Where a page doesn't say, we say so rather than guess.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>DAT is changing</b><p>McGill and Montréal no longer use the DAT. Laval uses only Perceptual Ability, as a 15/30 minimum.</p></div>
+    <div class="fact"><b>Quebec schools work differently</b><p>Montréal and Laval ask for Quebec college (CEGEP) courses and keep most seats for Quebec residents.</p></div>
+    <div class="fact"><b>Some pages lag</b><p>Manitoba, Laval and McGill pages may not show fall 2027 entry yet. Their cards say so.</p></div>
+    <div class="fact"><b>Schools abroad</b><p>Schools in the US, Ireland, Australia and New Zealand are listed only if CDAC treats their dentistry degree as accredited for licensure in Canada. US schools must also take Canadian or international applicants and accept the Canadian DAT or admit at least 3 such students a year.</p></div>
+    <div class="fact"><b>Not everything is stated</b><p>Toronto doesn't state labs or a minimum course grade. Gaps like these are marked on each card.</p></div>
+  </div>
+</div></section>
+<section class="log-sec" id="changelog" aria-labelledby="logH"><div class="wrap">
+<h2 id="logH">Changelog</h2>
+<p class="log-intro">The latest update is first, and dates are in Toronto time. No school fact was changed without rechecking its official page.</p>
+<details class="log"><summary data-ty="Aanreen">December 22, 2026: uOttawa GPA, practice and MMI</summary>
+<ul><li>My courses shows your uOttawa GPA out of 10, overall and for each term, using uOttawa’s Academic Regulations A-3 (grading) and B-4.5 (repeating a course). Anything those rules leave unclear is flagged.</li>
+<li>The Tests page has a short practice box under Casper, the Canadian DAT and the American DAT, with timers for Casper and a score for the DAT questions. Every question was written for this guide.</li>
+<li>A new MMI section explains multiple mini interviews, lists the schools here that use one, and has practice prompts with a think timer and an answer timer.</li></ul>
+</details>
+<details class="log"><summary>December 22, 2026: Experiences page</summary>
+<ul><li>New Experiences page, next to My courses, with a short guide to what dental schools look for: shadowing, volunteering, research, work, leadership and manual dexterity.</li>
+<li>What each school asks for comes only from its official pages, with a source link. Student advice sits in its own section, labelled as unofficial.</li>
+<li>Log your experiences with dates and hours. Totals show at the top, and everything stays in your browser.</li>
+<li>Each school card has an Experiences line comparing your totals with what that school asks for. It doesn’t change whether you match.</li></ul>
+</details>
+<details class="log"><summary>December 22, 2026: Smoother globe</summary>
+<ul><li>A more detailed world map with thin, soft borders, slightly stronger coastlines and very faint state and province lines, sharp on high-resolution screens.</li>
+<li>Pins that sit close together are grouped into one numbered pin. Tapping it zooms in, or lists the schools when they’re too close to separate.</li>
+<li>The globe is a bit bigger, opens on North America, and has buttons to jump to North America, Europe, and Australia and New Zealand.</li></ul>
+</details>
+<details class="log"><summary>December 20, 2026: Tests page</summary>
+<ul><li>New Tests page for Casper, the Canadian DAT and the American DAT, with facts from Acuity Insights, the CDA and the ADA only, and a table of how the two DATs differ.</li>
+<li>Each test lists the schools in this guide that require it, accept it, don’t use it, or don’t mention it.</li>
+<li>Study resources from official sites, grouped as free or paid. School cards and test deadlines link to the page.</li></ul>
+</details>
+<details class="log"><summary>December 20, 2026: Map borders</summary>
+<p>The globe shows the lines between Canada’s provinces and the US states, thicker borders between countries, and the borders of Australia’s states and territories.</p>
+</details>
+<details class="log"><summary>December 19, 2026: US dental schools</summary>
+<ul><li>18 US schools added. CODA accredits each one’s DDS or DMD program, and each accepts the Canadian DAT, which is the reason shown on its card.</li>
+<li>Only Buffalo publishes anything on Canadian or international admits, so every other card says “Not published”.</li>
+<li>The US is in the country filter and on the globe, and US dates with a year are in the deadlines and calendar.</li></ul>
+</details>
+<details class="log"><summary>December 19, 2026: More uOttawa programs</summary>
+<ul><li>Load my program now also has Biology, Biochemistry, Biopharmaceutical Science, Human Kinetics, Nutrition and Dietetics, and Psychology, with the 2026-2027 and 2025-2026 requirements.</li>
+<li>The program and years you load are remembered, and the course search takes several codes at once.</li>
+<li>Western’s “up to 4 international seats” was rechecked on its FAQ and confirmed.</li></ul>
+</details>
+<details class="log"><summary>December 19, 2026: Review and fixes</summary>
+<ul><li>Home says “Canadian schools you match”, and the top strip reads “10 Canadian schools, 11 abroad”, in two short lines on phones.</li>
+<li>Schools has a single country filter beside the globe, with a “Showing … Change countries” line above the cards.</li>
+<li>On phones, the term box has more room, so “Winter 2025” fits.</li>
+<li>Toronto’s interviews are February 6 and 7, and both days are in the deadlines and calendar.</li>
+<li>Dalhousie’s deadline is October 1, 2026, from its calendar, with its DAT, transcript and prerequisite dates added. The December 1 warning is gone.</li>
+<li>La Trobe’s pin moved to Victoria until its campus is confirmed, the export includes every school, and this changelog was added.</li></ul>
+</details>
+<details class="log"><summary>December 19, 2026: Separate pages</summary>
+<p>The site is split into Home, My courses, Schools, Deadlines and About, with a tab bar at the bottom on phones. The back button and old links still work.</p>
+</details>
+<details class="log"><summary>December 19, 2026: Globe and country switches</summary>
+<p>A 3D globe with a pin for every school, or a flat map on phones and older devices, plus a list of schools for screen readers. Country switches filter the pins, cards and deadlines, and your choice is saved.</p>
+</details>
+<details class="log"><summary>December 19, 2026: Schools in Ireland, Australia and New Zealand</summary>
+<ul><li>11 schools abroad whose degrees Canada recognises through the CDAC’s agreements: Trinity and Cork in Ireland, eight Australian schools and Otago in New Zealand.</li>
+<li>Fees are converted to Canadian dollars. Tuition that couldn’t be confirmed is hidden, and La Trobe is marked as not yet confirmed.</li>
+<li>Schools without next year’s dates show “2028 dates not posted yet”.</li></ul>
+</details>
+<details class="log"><summary>December 18, 2026: GPA by school</summary>
+<p>School cards estimate your GPA the way each school says it counts it, starting with Toronto and Western, and list the assumptions where a school’s rules are silent.</p>
+</details>
+<details class="log"><summary>December 18, 2026: Deadlines and add to calendar</summary>
+<p>A Deadlines list built from each school’s dates, with a warning instead of a date wherever the year or day is unclear. Dates can be added to your calendar, with a reminder two weeks before.</p>
+</details>
+<details class="log"><summary>December 18, 2026: uOttawa course picker and Load my program</summary>
+<ul><li>Pick your courses from uOttawa’s official catalogue, each labelled with its catalogue year, including former courses like BIO 1130 and BIO 1140.</li>
+<li>Load my program adds the required courses for Health Sciences or Biomedical Science in one step.</li>
+<li>Courses from other schools can still be added by subject.</li></ul>
+</details>
+<details class="log"><summary>December 18, 2026: First draft</summary>
+<p>The first version of Predental Guide: add your courses and see, for all 10 Canadian dental schools, which prerequisites you meet and what’s missing.</p>
+</details>
+<h3 class="log-ideas">Ideas for later</h3>
+<ul class="log-ideas-list"><li>Enter or paste several grades at once.</li><li>Filter the school cards by country tabs as well as switches.</li></ul>
+</div></section>
+</div>
+</main>
+
+<nav class="tabbar" aria-label="Pages"><a href="#home" data-pg="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></a><a href="#courses" data-pg="courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Courses</span></a><a href="#experiences" data-pg="experiences"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg><span>Experiences</span></a><a href="#schools" data-pg="schools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Schools</span></a><a href="#deadlines" data-pg="deadlines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Deadlines</span></a><a href="#tests" data-pg="tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>Tests</span></a><a href="#about" data-pg="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>About</span></a></nav>
+
+<footer><div class="wrap">
+  <span>Predental Guide, first draft. Always confirm requirements with each school before you apply.</span>
+  <span>Canadian schools, plus accredited schools in the US, Ireland, Australia and New Zealand</span>
+  <a href="/privacy">Privacy</a>
+</div></footer>
+
+<dialog class="pop" id="pop" aria-labelledby="popT"><div class="pop-grab" aria-hidden="true"></div><div class="pop-hd"><h2 id="popT" tabindex="-1"></h2><button type="button" class="pop-x" data-popclose aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="pop-bd" id="popB"></div></dialog>
+<dialog class="pop tipd" id="tip" aria-labelledby="tipT"><div class="pop-grab" aria-hidden="true"></div><div class="pop-hd"><h2 id="tipT" tabindex="-1"></h2><button type="button" class="pop-x" data-popclose aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="pop-bd" id="tipB"></div></dialog>
+<div id="popHold" hidden>
+    <div class="card exp-form-card">
+      <h3 id="expFormH">Add an experience</h3>
+      <form id="expForm" novalidate>
+        <div class="ef-grid">
+          <div class="field"><label for="exT">Type</label><select class="select" id="exT" name="t"><option value="shadow">Dental shadowing</option><option value="vol">Volunteering</option><option value="res">Research</option><option value="work">Work</option><option value="lead">Leadership</option><option value="dex">Manual dexterity</option><option value="other">Other</option></select></div>
+          <div class="field"><label for="exPlace">Place or organization</label><input class="input" id="exPlace" name="place" maxlength="120" autocomplete="off" placeholder="Clinic, organization or lab"></div>
+          <div class="field"><label for="exS">Start date</label><input class="input" id="exS" name="s" type="date"></div>
+          <div class="field"><label for="exE">End date</label><input class="input" id="exE" name="e" type="date"><small>Leave empty if it’s ongoing</small></div>
+          <div class="field"><label for="exH">Hours</label><input class="input" id="exH" name="h" type="number" inputmode="decimal" min="0" step="0.5" placeholder="12"></div>
+          <div class="field"><label for="exSup">Supervisor <span class="opt">(optional)</span></label><input class="input" id="exSup" name="sup" maxlength="80" autocomplete="off" placeholder="Name"></div>
+          <div class="field ef-wide"><label for="exNote">Short note <span class="opt">(optional)</span></label><textarea class="input" id="exNote" name="note" maxlength="300" rows="2" placeholder="What you did or learned"></textarea></div>
+        </div>
+        <p class="ex-err" id="expErr" role="alert"></p>
+        <div class="ef-act"><button type="submit" class="btn btn-primary" id="expSubmit">Add experience</button><button type="button" class="btn btn-ghost" id="expCancel" hidden>Cancel</button></div>
+      </form>
+    </div>
+<div class="prac" id="prac-casper"></div><div class="prac" id="prac-cdat"></div><div class="prac" id="prac-adat"></div><div class="prac" id="prac-mmi"></div>
+</div>
+<!-- Data first, then the app. The order matters. -->
+<script src="/data/course-categories.js"></script>
+<script src="/data/schools-canada.js"></script>
+<script src="/data/uottawa-courses.js"></script>
+<script src="/data/uottawa-programs.js"></script>
+<script src="/data/gpa-methods.js"></script>
+<script src="/data/schools-abroad.js"></script>
+<script src="/data/deadlines.js"></script>
+<script src="/data/tests.js"></script>
+<script src="/data/experiences.js"></script>
+<script src="/data/practice-questions.js"></script>
+<script src="/data/school-locations.js"></script>
+<script src="/data/glossary.js"></script>
+<script src="/js/checker.js"></script>
+<script src="/js/state.js"></script>
+<script src="/js/courses.js"></script>
+<script src="/js/schools-abroad.js"></script>
+<script src="/js/tests.js"></script>
+<script src="/js/uottawa-gpa.js"></script>
+<script src="/js/practice.js"></script>
+<script src="/js/deadlines.js"></script>
+<script src="/js/schools.js"></script>
+<script src="/js/events.js"></script>
+<script src="/js/map.js"></script>
+<script src="/js/router.js"></script>
+<script src="/js/map-controls.js"></script>
+<script src="/js/experiences.js"></script>
+<script src="/js/popups.js"></script>
+<script src="/js/glossary.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
