@@ -1,7 +1,7 @@
 // Schools in the US, Ireland, Australia and New Zealand, plus exchange rates for tuition.
 
 // ---------- international schools (round 7) ----------
-const CDAC = ['CDAC: international programs','https://cda-adc.ca/cdacweb/en/international_professionals'];
+const CDAC = ['NDEB: programs accredited for Canada','https://ndeb-bned.ca/certification-process/entry-to-practice-graduates-of-accredited-dental-programs/'];
 const ADC = ['ADC accredited programs list','https://www.adc.org.au/australian-program-accreditation/accredited-programs/accredited-programs-list/'];
 const DCI = ['Dental Council of Ireland: Canada agreement','https://www.dentalcouncil.ie/registration/mutual-recognition-canada'];
 const DCNZ = ['Dental Council of New Zealand: accreditation','https://dcnz.org.nz/i-want-to-practise-in-new-zealand/accreditation'];
@@ -22,7 +22,7 @@ const US_CHECKED = 'December 20, 2026';
 const AB_DL = 'Through Atlantic Bridge: first-round assessment deadline December 15, 2026, new applications close January 31, 2027, and no applications are processed after March 31, 2027.';
 const AB_SEATS = 'Atlantic Bridge says up to 45 North American students a year are admitted across the Irish dental schools it works with. The school\u2019s own number isn\u2019t published.';
 const INTL = [
- {id:'tcd', country:'Ireland', name:'Trinity College Dublin', prog:'Bachelor in Dental Science (B.Dent.Sc), 5 years',
+ {id:'tcd', seat:{lv:'few', n:'Up to 45, shared', t:'Atlantic Bridge says up to 45 North American students a year get in across the Irish dental schools it works with. Trinity\u2019s own number isn\u2019t published.'}, country:'Ireland', name:'Trinity College Dublin', prog:'Bachelor in Dental Science (B.Dent.Sc), 5 years',
   rec:REC_IE, recSrc:[CDAC, DCI],
   fee:{cur:'EUR', amt:60000, t:'for non-EU students, from Trinity\u2019s 2026-27 college charges'},
   entry:'Only after a degree. Trinity asks Canadian applicants for a completed undergraduate degree, finished by August of the year you start.',
@@ -37,7 +37,7 @@ const INTL = [
    ['Program length','5 years.']],
   unclear:'Trinity hasn\u2019t posted its fee for 2027-28 yet. Atlantic Bridge\u2019s own fee guide says \u20ac57,500 for 2026/27, which differs from Trinity\u2019s official \u20ac60,000, so this card uses Trinity\u2019s figure.',
   src:[['Trinity: international dental students','https://www.tcd.ie/dental/international/essential-information/'],['Atlantic Bridge: Trinity','https://www.atlanticbridge.com/dentistry/trinity-college-dublin/'],AB_APP,AB_FAQ,['Trinity: college charges 2026-27','https://www.tcd.ie/media/tcd/calendar/undergraduate-studies/college-charges.pdf']]},
- {id:'ucc', country:'Ireland', name:'University College Cork', prog:'Bachelor of Dental Surgery (BDS Hons), 5 years',
+ {id:'ucc', seat:{lv:'few', n:'Up to 45, shared', t:'Atlantic Bridge says up to 45 North American students a year get in across the Irish dental schools it works with. Cork\u2019s own number isn\u2019t published.'}, country:'Ireland', name:'University College Cork', prog:'Bachelor of Dental Surgery (BDS Hons), 5 years',
   rec:REC_IE, recSrc:[CDAC, DCI],
   fee:{cur:'EUR', amt:55214, t:'for non-EU students, from UCC\u2019s 2027/28 fee schedule (CK702), plus bench fees of \u20ac1,500 in years 3 and 4 and \u20ac1,000 in year 5'},
   entry:'Only after a degree, for Atlantic Bridge applicants: a bachelor\u2019s degree finished by August of the year you start.',
@@ -145,7 +145,7 @@ const INTL = [
    ['Program length','4 years, full-time and in person.']],
   unclear:'International tuition isn\u2019t confirmed: the course page doesn\u2019t say whether its fee is the international rate. 2028 dates aren\u2019t posted yet.',
   src:[['Sydney: Doctor of Dental Medicine','https://www.sydney.edu.au/courses/courses/pc/doctor-of-dental-medicine0.html'],['Sydney: DMD international admissions guide 2027','https://www.sydney.edu.au/content/dam/corporate/documents/faculty-of-medicine-and-health/md-dmd/dmd-international-admissions-guide.pdf'],['Sydney: DMD dates for 2027','https://www.sydney.edu.au/content/dam/corporate/documents/faculty-of-medicine-and-health/md-dmd/admissions-timeline-dmd.pdf']]},
- {id:'uwa', country:'Australia', name:'University of Western Australia', prog:'Doctor of Dental Medicine (DMD), 4 years',
+ {id:'uwa', seat:{lv:'few', n:'20, shared', t:'20 international places. Up to half are offered through the Assured Pathway.'}, country:'Australia', name:'University of Western Australia', prog:'Doctor of Dental Medicine (DMD), 4 years',
   rec:REC_AU('Doctor of Dental Medicine, 2026 to 2032'), recSrc:[CDAC, ADC],
   fee:{cur:'AUD', amt:93700, t:'for the DMD in 2026. Fees go up each year'},
   entry:'Both. Graduates apply to the DMD. School leavers who haven\u2019t started university can apply to the Assured Pathway: a Bachelor of Biomedicine (Specialised), then the DMD, about 6 years in total.',
@@ -160,7 +160,7 @@ const INTL = [
    ['Program length','4 years for the DMD; about 6 years through the Assured Pathway.']],
   unclear:'Interview months are given without exact days or year.',
   src:[['UWA: Doctor of Dental Medicine','https://www.uwa.edu.au/study/courses/doctor-of-dental-medicine'],['UWA: international health admissions guide','https://www.uwa.edu.au/study/-/media/documents/admissions-guides/2026-2027-international-health-admissions-guide_web.pdf']]},
- {id:'otago', country:'New Zealand', name:'University of Otago', nodates:1, prog:'Bachelor of Dental Surgery (BDS), 5 years',
+ {id:'otago', seat:{lv:'few', n:'Limited, no number', t:'A limited number of second-year places may go to international students each year.'}, country:'New Zealand', name:'University of Otago', nodates:1, prog:'Bachelor of Dental Surgery (BDS), 5 years',
   rec:'CDAC treats general dentistry programs accredited by the Dental Council of New Zealand as accredited for licensure in Canada, effective December 15, 2011. The Council lists Otago\u2019s BDS as accredited (2024) until December 31, 2029, with conditions.', recSrc:[CDAC, DCNZ],
   fee:{cur:'NZD', amt:114535, t:'for international students in 2027. The page doesn\u2019t print the currency'},
   entry:'Either after a first year at Otago (Health Sciences First Year) or after a degree, through the Alternative category, which accepts overseas degrees. Dentistry starts in second-year BDS.',
@@ -174,7 +174,7 @@ const INTL = [
    ['Seats for Canadian or international students','A limited number of second-year places may go to international students each year. No number is published.'],
    ['Program length','5 years, with dentistry from year 2 to year 5.']],
   unclear:'How Canadian courses and GPAs are assessed isn\u2019t published. 2028 dates aren\u2019t posted yet.',
-  src:[['Otago: study dentistry','https://www.otago.ac.nz/healthsciences/students/professional/dentistry'],['Otago: Bachelor of Dental Surgery','https://www.otago.ac.nz/courses/qualifications/bachelor-of-dental-surgery'],['DCNZ: Otago programmes accredited','https://dcnz.org.nz/resources-and-publications/updates/new-folder-page-3/university-of-otago-undergraduate-programmes-accredited']]},
+  src:[['Otago: study dentistry','https://www.otago.ac.nz/healthsciences/students/professional/dentistry'],['Otago: Bachelor of Dental Surgery','https://www.otago.ac.nz/courses/qualifications/bachelor-of-dental-surgery'],['DCNZ: Otago programmes accredited','https://dcnz.org.nz/about-the-dental-council/who-we-are/news-and-updates/2024/university-of-otago-undergraduate-programmes-accredited']]},
  // ---------- United States (round 12), checked 2026-12-20 ----------
  // Listed only if CODA accredits the DDS/DMD program, the school takes international or Canadian applicants,
  // and it accepts the Canadian DAT or publishes at least 3 international or Canadian admits a year.
@@ -290,7 +290,7 @@ const INTL = [
    ['Program length','4 years (262 units).']],
   unclear:'The program page says there are no published application deadlines, while the FAQ gives the June 1 to November 1 window.',
   src:[['Loma Linda: DDS admissions','https://dentistry.llu.edu/admissions/dentistry-dds-program'],['Loma Linda: DDS program and tuition','https://llu.edu/academics/programs/school-dentistry/dentistry-dds'],ADEA_SRC]},
- {id:'marquette', country:'United States', name:'Marquette University', prog:'Doctor of Dental Surgery (DDS), Milwaukee, Wisconsin',
+ {id:'marquette', seat:{lv:'few', n:'Up to 50 of 100, shared', t:'50 seats go to Wisconsin and 50 to people from out of state. The number for Canadians isn\u2019t published.'}, country:'United States', name:'Marquette University', prog:'Doctor of Dental Surgery (DDS), Milwaukee, Wisconsin',
   rec:REC_US, recSrc:[CODA_SRC, CDAC], qual:'Accepts the Canadian DAT', qualSrc:'Marquette\u2019s application requirements say it accepts the Canadian DAT.',
   fee:{cur:'USD', amt:71550, t:'out-of-state DDS tuition for 2026-27. Instruments (up to US$11,000) and books are extra'},
   entry:'Prerequisites from an accredited college or university in the US or Canada, for US, Canadian and other international applicants alike.',
@@ -353,7 +353,7 @@ const INTL = [
    ['Proof of funds or deposit','Not stated on the pages I checked. Non-US students are pointed to the university\u2019s international student policies.'],
    ['Program length','3 years. The Utah cohort stays in South Jordan; the Utah/Nevada cohort spends years 2 and 3 in Henderson.']],
   unclear:'The October 1, 2026 deadline for fall 2027 entry has passed.',
-  src:[['Roseman: DMD admission requirements','https://www.roseman.edu/?p=3173'],['Roseman: tuition and fees','https://www.roseman.edu/about/university-service-units/bursar/tuition-fees/'],ADEA_SRC]},
+  src:[['Roseman: DMD admission requirements','https://www.roseman.edu/academic-programs/college-of-dental-medicine/doctor-of-dental-medicine-dmd/dmd-admissions/'],['Roseman: tuition and fees','https://www.roseman.edu/about/university-service-units/bursar/tuition-fees/'],ADEA_SRC]},
  {id:'temple', country:'United States', name:'Temple University', prog:'Doctor of Dental Medicine (DMD), Philadelphia, Pennsylvania',
   rec:REC_US, recSrc:[CODA_SRC, CDAC], qual:'Accepts the Canadian DAT', qualSrc:'Temple\u2019s admissions page asks applicants who take the Canadian DAT for its score report.',
   fee:{cur:'USD', amt:84420, t:'out-of-state DMD tuition for 2025-26, the latest posted, US$96,356 with first-year fees, plus a US$350 international student fee'},
@@ -400,8 +400,8 @@ const INTL = [
    ['Canadian or international applicants and admits','No count published. Buffalo says about 30 to 35% of each incoming class comes from outside New York State, including Canadian and other international students.'],
    ['Proof of funds or deposit','Not stated on the pages I checked. All DDS students must show proof of medical insurance.'],
    ['Program length','4 years.']],
-  unclear:'Buffalo\u2019s Canadian DAT FAQ still mentions a December 1, 2025 score deadline, a year older than its main FAQ.',
-  src:[['Buffalo: admissions FAQ','https://dental.buffalo.edu/education/dds-program1/admissions-info.admissions-faq.html'],['Buffalo: Canadian DAT FAQ','https://dental.buffalo.edu/education/dds-program1/admissions-info/add-adm-info2/cdat-faq.html'],['Buffalo: costs of attendance','https://dental.buffalo.edu/education/dds-program1/finaid-dds/costs-of-attendance.html'],ADEA_SRC]},
+  unclear:'Buffalo doesn\u2019t say how many Canadians apply or get in.',
+  src:[['Buffalo: admissions FAQ','https://dental.buffalo.edu/education/dds-program1/admissions-info.admissions-faq.html'],['Buffalo: costs of attendance','https://dental.buffalo.edu/education/dds-program1/finaid-dds/costs-of-attendance.html'],ADEA_SRC]},
  {id:'udm', country:'United States', name:'University of Detroit Mercy', prog:'Doctor of Dental Surgery (DDS), Detroit, Michigan',
   rec:REC_US, recSrc:[CODA_SRC, CDAC], qual:'Accepts the Canadian DAT for fall 2027 entry only', qualSrc:'Detroit Mercy\u2019s FAQ accepts the Canadian DAT in the 2026-2027 cycle from students at Canadian schools, and says it won\u2019t from the 2027-2028 cycle.',
   fee:{cur:'USD', amt:85130, t:'first-year tuition for 2026-27, US$102,617 with fees. No separate rate for international students is listed'},
@@ -465,7 +465,7 @@ const INTL = [
    ['Proof of funds or deposit','Not stated on the page I checked.'],
    ['Program length','Not stated on the page I checked.']],
   unclear:'VCU\u2019s DDS tuition for 2026-27 wasn\u2019t on the pages I could read.',
-  src:[['VCU: DDS FAQ','https://dentistry.vcu.edu/programs/dds/faq/'],ADEA_SRC]}
+  src:[['VCU: DDS FAQ','https://dentistry.vcu.edu/programs/doctor-of-dental-surgery/frequently-asked-questions/'],ADEA_SRC]}
 
 ];
 const INTL_CHECKED = 'December 19, 2026';

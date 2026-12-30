@@ -18,6 +18,7 @@ function intlCard(s){
   return '<article class="card school intl sc-c" id="s-'+s.id+'">'
    + '<div class="sc-top"><div><h4>'+esc(s.name)+'</h4><p>'+esc(GEO[s.id][0])+'</p></div>'
    + (s.pending ? '<span class="badge b-pend">Details not yet confirmed</span>' : '<span class="badge b-intl">Not scored</span>')+'</div>'
+   + seatBox(s)
    + warnHTML(W)
    + '<ul class="sc-key">'
    + (gpa ? '<li><span>GPA</span><div>'+esc(gpa)+'</div></li>' : '')

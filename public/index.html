@@ -132,10 +132,11 @@
 <div class="page" data-page="schools" hidden>
 <section class="sec" id="schools"><div class="wrap">
   <div class="ph">
-    <div><h2>Schools</h2><p>See which schools you match and what’s missing at the rest.</p></div>
+    <div><h2>Schools</h2><p>See which schools you match, what’s missing and how many seats are open to you.</p></div>
     <a class="btn btn-primary" id="schAct" href="#courses">Add my courses</a>
   </div>
   <p class="soft-card" id="schPrompt" hidden>You haven’t added any courses yet, so each school shows everything it asks for.</p>
+  <p class="soft-card seat-note"><b>Seats depend on your home province, not your university.</b> Each Canadian school shows the seats open to Ontario residents. If you live in Quebec, open See details at McGill, Montréal and Laval.</p>
   <div class="ex-banner" id="exMid" hidden><span>Example student, not your results</span><button type="button" class="btn btn-outline" data-clear-ex>Clear example</button></div>
   <div class="bar">
     <div class="tabs" role="group" aria-label="View" id="svTabs"><button type="button" data-sv="list" aria-pressed="true">List</button><button type="button" data-sv="map" aria-pressed="false">Map</button></div>
@@ -280,19 +281,23 @@
   </div>
   <h3 class="dl-h">Good to know</h3>
   <details class="fold"><summary>Some schools have dropped the DAT</summary><p>McGill and Montréal no longer use the DAT. Laval uses only Perceptual Ability, with a minimum of 15 out of 30.</p></details>
-  <details class="fold"><summary>Quebec schools work differently</summary><p>Montréal and Laval ask for Quebec college (CEGEP) courses and keep most seats for Quebec residents.</p></details>
+  <details class="fold"><summary>Quebec schools work differently</summary><p>Montréal and Laval ask for Quebec college (CEGEP) courses and Laval keeps almost every seat for Quebec residents.</p></details>
   <details class="fold"><summary>Some school pages are out of date</summary><p>Manitoba, Laval and McGill pages may not show fall 2027 entry yet. Their cards say so.</p></details>
   <details class="fold"><summary>How we chose schools abroad</summary><p>Schools in the US, Ireland, Australia and New Zealand are listed only if CDAC treats their dentistry degree as accredited for licensure in Canada. US schools must also take Canadian or international applicants and accept the Canadian DAT or admit at least 3 such students a year.</p></details>
   <details class="fold"><summary>Not everything is stated</summary><p>Toronto doesn’t state labs or a minimum course grade. Gaps like these are marked in each school’s details.</p></details>
 </div></section>
 <section class="log-sec" id="changelog" aria-labelledby="logH"><div class="wrap narrow">
 <h3 class="dl-h" id="logH">What’s new</h3>
+<details class="log"><summary>December 30, 2026: Seats for uOttawa students</summary>
+<ul><li>Every school card now shows how many seats are open to you, or says the number isn’t published.</li>
+<li>Ten links to school and test pages that had moved or stopped working are fixed.</li></ul>
+</details>
+<details class="fold older"><summary>Older updates</summary>
+<p class="log-intro">Dates are in Toronto time. No school fact was changed without rechecking its official page.</p>
 <details class="log"><summary>December 30, 2026: Last checked dates</summary>
 <ul><li>Every school card now shows when its details were last checked.</li>
 <li>Anything we haven’t checked in over 6 months is labelled “May be out of date”.</li></ul>
 </details>
-<details class="fold older"><summary>Older updates</summary>
-<p class="log-intro">Dates are in Toronto time. No school fact was changed without rechecking its official page.</p>
 <details class="log"><summary>December 30, 2026: Gentle animations</summary>
 <ul><li>Pages fade in, pop-ups open smoothly, and your match count and school statuses show when they change.</li>
 <li>Practice timers have a countdown ring.</li>

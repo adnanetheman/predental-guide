@@ -11,7 +11,7 @@ const SCHOOLS = [
   gpa:{min:3.0, t:'Minimum 3.00 (OMSAS scale)', avg:'Admitted class of 2026 averaged 3.96'},
   yrs:{min:3, t:'3 years of university (you can apply during year 3)'},
   d:{grade:'No minimum course grade stated. All prerequisites must be finished by the end of May of the entry year.', count:'University courses only, no college courses. Any university course covering the topics counts. AP and IB not addressed.', test:'DAT (Canadian or American). Only Academic Average and Perceptual Ability count. No minimum published; admitted 2026 averages were 25 and 23.', other:'Casper, personal statement, greatest-accomplishment essay, and a 20-minute in-person interview on February 6 or 7 (the page lists those days).', seats:'96 seats; over 1,000 applicants, about 180 interviewed. The application asks for proof of Canadian citizenship or permanent residency.', when:'Sept 1 to Nov 1. Interviews February 6 and 7, offers in March.', cycle:'Reads as the Sept 2027 entry cycle.', unclear:'Labs, minimum course grade, AP/IB and online prerequisite rules are not stated. How international applicants are treated is unclear.'},
-  src:[['DDS program page','https://www.dentistry.utoronto.ca/prospective-students/undergraduate-DDS'],['GPA FAQ','https://www.dentistry.utoronto.ca/node/2263']]},
+  src:[['DDS program page','https://www.dentistry.utoronto.ca/prospective-students/undergraduate/DDS'],['GPA FAQ','https://www.dentistry.utoronto.ca/node/2263']]},
  {id:'western', name:'Western University (Schulich)', prov:'Ontario', prog:'DDS, 4 years',
   reqs:[
    {l:'Biochemistry', n:.5, c:['biochem'], lab:0},
@@ -43,7 +43,7 @@ const SCHOOLS = [
   gpa:{cr:1, t:'Uses the Quebec cote R; no minimum published', avg:'Fall 2026 college applicants averaged a cote R of 37.6'},
   yrs:{info:1, t:'A Quebec DEC, or a bachelor\u2019s degree completed or in progress'},
   d:{grade:'No minimum grade stated. Prerequisites over 8 years old are reviewed case by case.', count:'Quebec college courses or the listed UdeM university courses.', test:'No DAT and no Casper for fall 2027.', other:'Motivation questionnaire (can eliminate), a possible in-person interview in French, and proof of French.', seats:'Fall 2026: 40 seats for Quebec college applicants, 50 for others. Canadian citizens or permanent residents only.', when:'College applicants Aug 1, 2026 to March 1, 2027. University or out-of-Quebec applicants Nov 1, 2026.', cycle:'Fall 2027 entry.', unclear:'Selection rules changed for fall 2027, so the 2026 cote R figures may not carry over. Labs and minimum grades not stated.'},
-  src:[['Admission et exigences','https://admission.umontreal.ca/programmes/doctorat-de-1er-cycle-en-medecine-dentaire/admission-et-exigences/']]},
+  src:[['Admission et exigences','https://admission.umontreal.ca/programmes/doctorat-de-1er-cycle-en-medecine-dentaire/']]},
  {id:'laval', name:'Universit\u00e9 Laval', prov:'Quebec', prog:'DMD, 4 years, in French', qc:1, stale:1,
   reqs:[
    {l:'Biology', q:'2 Quebec college courses'},
@@ -84,7 +84,7 @@ const SCHOOLS = [
   gpa:{none:1, t:'No published minimum; the committee sets a core-course minimum', avg:'Admitted GPA not published'},
   yrs:{min:2, t:'Two Fall/Winter sessions, each with 24+ graded credit hours'},
   d:{grade:'Not stated.', count:'Core courses must be full courses or equivalents. AP/IB can meet core requirements.', test:'Canadian DAT (English) only. Perceptual Ability at least 14.', other:'CDA structured interview (35 minutes, two interviewers).', seats:'29 seats, at least 25 for Manitobans. Canadian citizens and permanent residents only.', when:'Application Jan 15; DAT written by Dec 1 the year before.', cycle:'Labelled 2026-2027, but its dates are for fall 2026 entry.', unclear:'The page for fall 2027 entry isn\u2019t posted yet. Minimum grades and minimum GPA not published.'},
-  src:[['DMD admission requirements','https://www.umanitoba.ca/explore/undergraduate-admissions/requirements/dentistry']]},
+  src:[['DMD program page','https://umanitoba.ca/explore/programs-of-study/dentistry-dmd'],['Academic calendar: DMD admission','https://catalog.umanitoba.ca/undergraduate-studies/health-sciences/dentistry/dental-medicine-dmd/']]},
  {id:'sask', name:'University of Saskatchewan', prov:'Saskatchewan', prog:'DMD, 4 years',
   reqs:[
    {l:'General biology', n:1, c:['bio'], lab:null},
@@ -128,3 +128,17 @@ const SCHOOLS = [
 ];
 // "Last checked" for each school, from the prerequisites sheet (Schools tab, column U).
 const CHECKED = {toronto:'2026-12-19', western:'2026-12-19', mcgill:'2026-12-19', montreal:'2026-12-19', laval:'2026-12-19', dal:'2026-12-19', manitoba:'2026-12-19', sask:'2026-12-19', alberta:'2026-12-19', ubc:'2026-12-19'};
+// Seats open to an applicant from Ontario, since schools set seats by home province, not by university.
+// lv: open (same seats as everyone), few, or none. n: the short answer. t: why. q: Quebec residents, where it differs.
+const SEATS_CHECKED = 'December 30, 2026';
+const SEATS = {
+ toronto:{lv:'open', n:'96, no province limit', t:'The page lists no limit by province, but over 1,000 people apply.'},
+ western:{lv:'open', n:'56, no province limit', t:'Western says it doesn\u2019t consider where you live. Up to 4 seats can go to international applicants.'},
+ mcgill:{lv:'few', n:'Few: 7 admitted for 2026', t:'133 Canadians from outside Quebec applied. For 2025, 4 of 179 got in. McGill doesn\u2019t publish a set number of seats.', q:'You\u2019re in a separate, larger group: 19 of 294 got in for 2026.'},
+ montreal:{lv:'few', n:'No set number', t:'You\u2019d share 50 seats with everyone not applying from a Quebec college; 673 applied for 2026. French-speaking Ontario residents may get a place through an agreement, but no number is published. Canadian citizens and permanent residents only.', q:'You\u2019d share the same 50 seats if you apply as a university student. The other 40 are for Quebec college applicants.'},
+ laval:{lv:'none', n:'Almost none', t:'All 48 regular seats are for Quebec residents. Laval says anyone else is unlikely to get in.', q:'The 48 regular seats are open to you.'},
+ dal:{lv:'none', n:'0 set aside', t:'You\u2019re considered only if seats for Nova Scotia, New Brunswick and PEI residents aren\u2019t filled.'},
+ manitoba:{lv:'few', n:'Up to 4 of 29', t:'At least 25 go to Manitobans. The rest are shared by all other provinces. Canadian citizens and permanent residents only.', chk:'December 19, 2026'},
+ sask:{lv:'few', n:'Number not published', t:'36 seats in all. For 2026, 368 people from outside Saskatchewan applied. The school doesn\u2019t say how many got in.'},
+ alberta:{lv:'few', n:'Up to 3 of 32', t:'Shared by everyone from outside Alberta. For 2026, 2 of 372 got in; for 2025, 1 of 274.'},
+ ubc:{lv:'few', n:'Few: 12 admitted for 2026', t:'About 90% of domestic seats go to BC and territories residents. The rest are shared by all other provinces.', chk:'December 19, 2026'}};

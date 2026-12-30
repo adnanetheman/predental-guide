@@ -20,6 +20,7 @@ A card shows the oldest date among that school's details, GPA method and experie
 | Data | Date for one school | Date for all of them |
 | --- | --- | --- |
 | Canadian school | its date in `CHECKED`, in `schools-canada.js` | |
+| Seats for Ontario residents | add `chk:'July 5, 2027',` inside its entry in `SEATS`, in `schools-canada.js` | `SEATS_CHECKED` |
 | School abroad | add `chk:'July 5, 2027',` right after its `id` in `schools-abroad.js` | `US_CHECKED`, `INTL_CHECKED` |
 | GPA method | add `chk:'July 5, 2027',` at the start of its entry in `gpa-methods.js` | `GPA_CHECKED` |
 | Experiences | add `chk:'July 5, 2027',` at the start of its entry in `experiences.js` | `EXP_CHECKED` |

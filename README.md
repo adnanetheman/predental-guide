@@ -41,7 +41,8 @@ The scripts are listed at the bottom of `index.html`: data first, then the app. 
 1. Find the school by its short id, like `toronto` or `ubc`. The same id is used in every data file.
 2. Change only the text between the quotes. Keep the quotes, commas and brackets. Inside a value, write an apostrophe as `’`, because a straight `'` ends the text.
 3. Update the checked date. For Canadian schools it's `CHECKED`, at the bottom of `data/schools-canada.js`. Other data files have a line ending in `_CHECKED`, and `REVIEW.md` shows how to date one school at a time. After 6 months the site adds “May be out of date” by itself.
-4. If the change is worth telling students about, add it under “What's new” in `index.html`, and move the previous entry into “Older updates”.
+4. If seats or residency rules changed, update the school in `SEATS` too, at the bottom of `data/schools-canada.js`. It fills the “Seats open to Ontario residents” box on the card. Schools abroad use their seats row, or a `seat` entry if the number is shared or limited. Never guess a number.
+5. If the change is worth telling students about, add it under “What's new” in `index.html`, and move the previous entry into “Older updates”.
 
 ### Example: a deadline
 
@@ -53,7 +54,7 @@ The scripts are listed at the bottom of `index.html`: data first, then the app. 
 
 ### Adding a school
 
-A new school needs an entry in its schools file and in `school-locations.js`. A Canadian one also needs entries in `CHECKED`, `gpa-methods.js` and `experiences.js`. The "10 Canadian schools" wording is typed directly in `index.html` and `js/schools.js` (and so is the number of schools abroad, on the About page), so update it there too.
+A new school needs an entry in its schools file and in `school-locations.js`. A Canadian one also needs entries in `CHECKED`, `SEATS`, `gpa-methods.js` and `experiences.js`. The "10 Canadian schools" wording is typed directly in `index.html` and `js/schools.js` (and so is the number of schools abroad, on the About page), so update it there too.
 
 ## Transcript import
 

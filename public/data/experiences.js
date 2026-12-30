@@ -9,17 +9,17 @@ const EXT_KEYS = ['shadow','vol','res','work','lead','dex','other'];
 const EXLV = {req:'Required', rec:'Recommended', val:'Valued', nr:'Not required'};
 const DAL_CAL = 'https://academiccalendar.dal.ca/Catalog/ViewCatalog.aspx?pageid=viewcatalog&catalogid=143&chapterid=10613&topicgroupid=45264&loaduseredits=False';
 const EXP = {
- toronto:{src:[['DDS program page','https://www.dentistry.utoronto.ca/prospective-students/undergraduate-DDS']], items:[], note:'The DDS page asks for an essay on your greatest accomplishment and Casper, but doesn\u2019t name experience types or hours.'},
+ toronto:{src:[['DDS program page','https://www.dentistry.utoronto.ca/prospective-students/undergraduate/DDS']], items:[], note:'The DDS page asks for an essay on your greatest accomplishment and Casper, but doesn\u2019t name experience types or hours.'},
  western:{src:[['Admission requirements','https://www.schulich.uwo.ca/med-dent-admissions/dentistry/admission-requirements.html'],['FAQ','https://www.schulich.uwo.ca/med-dent-admissions/dentistry/frequently-asked-questions.html']], items:[], note:'Western\u2019s autobiographical sketch asks you to tell your story beyond grades and test scores, and it counts toward interview invitations. It doesn\u2019t name experience types or hours.'},
  mcgill:{src:[['Selection process','https://www.mcgill.ca/dentistry/4-year-dmd-program/selection-process']], items:[], note:'McGill scores your CV and Casper as the non-academic part, and considers \u201chuman and social skills as important as academic performance.\u201d It doesn\u2019t name experience types or hours.'},
- montreal:{src:[['Admission et exigences','https://admission.umontreal.ca/programmes/doctorat-de-1er-cycle-en-medecine-dentaire/admission-et-exigences/']], items:[], note:'Montr\u00e9al uses a motivation questionnaire, which can eliminate applicants. It doesn\u2019t name experience types or hours.'},
+ montreal:{src:[['Admission et exigences','https://admission.umontreal.ca/programmes/doctorat-de-1er-cycle-en-medecine-dentaire/']], items:[], note:'Montr\u00e9al uses a motivation questionnaire, which can eliminate applicants. It doesn\u2019t name experience types or hours.'},
  laval:{src:[['Doctorat en m\u00e9decine dentaire','https://www.ulaval.ca/etudes/programmes/doctorat-en-medecine-dentaire']], items:[
    {t:'dex', lv:'val', x:'The program page describes it as for people with manual dexterity (\u201cposs\u00e9dant de la dext\u00e9rit\u00e9 manuelle\u201d).'}]},
  dal:{src:[['DDS admissions (calendar)',DAL_CAL]], items:[
    {t:'shadow', lv:'rec', h:30, x:'Strongly encourages time in dental offices and recommends \u201cat least 30 hours\u201d of job shadowing.'},
    {t:'work', lv:'val', x:'Your CV should list work and volunteer experience, group activities and accomplishments.'},
    {t:'vol', lv:'val', x:'Your CV should list volunteer experience, and a reference can come from someone you volunteered with.'}]},
- manitoba:{src:[['DMD admission requirements','https://www.umanitoba.ca/explore/undergraduate-admissions/requirements/dentistry']], items:[], note:'Recent health-related work experience is one way into the Individual Applicant Category (4 seats). Otherwise the page doesn\u2019t name experience types or hours.'},
+ manitoba:{src:[['DMD program page','https://umanitoba.ca/explore/programs-of-study/dentistry-dmd'],['Academic calendar: DMD admission','https://catalog.umanitoba.ca/undergraduate-studies/health-sciences/dentistry/dental-medicine-dmd/']], items:[], note:'Recent health-related work experience is one way into the Individual Applicant Category (4 seats). Otherwise the page doesn\u2019t name experience types or hours.'},
  sask:{src:[['Dentistry admissions','https://admissions.usask.ca/dentistry.php']], items:[], note:'Selection uses academics, the DAT and an MMI. The page doesn\u2019t name experience types or hours.'},
  alberta:{src:[['DDS program page','https://www.ualberta.ca/en/school-of-dentistry/programs-and-admissions/dentistry/dds-doctor-of-dental-surgery.html']], items:[
    {t:'work', lv:'val', x:'The scored Personal Experiences form has an Employment section (up to 3 entries, each confirmed by a contact).'},
@@ -77,7 +77,7 @@ const EXP = {
  pacific:{src:[['DDS admissions requirements','https://www.pacific.edu/dental/academic-programs/doctor-of-dental-surgery/dds-admissions-requirements']], items:[
    {t:'shadow', lv:'req', h:40, x:'Requires at least 40 hours of shadowing with a general dentist. Dental assisting doesn\u2019t count toward it.'},
    {t:'res', lv:'rec', x:'Research isn\u2019t required but is \u201chighly recommended.\u201d'}]},
- roseman:{src:[['DMD admissions','https://www.roseman.edu/?p=3173']], items:[
+ roseman:{src:[['DMD admissions','https://www.roseman.edu/academic-programs/college-of-dental-medicine/doctor-of-dental-medicine-dmd/dmd-admissions/']], items:[
    {t:'shadow', lv:'req', h:50, x:'Requires 50 hours of shadowing. Paid work as a dental hygienist or assistant counts.'}]},
  temple:{src:[['DMD admissions','https://www.temple.edu/academics/degree-programs/dentistry-dmd-dn-dent-dmd/admissions']], items:[
    {t:'work', lv:'val', x:'The committee considers previous work experience.'},
@@ -101,7 +101,7 @@ const EXP = {
    {t:'res', lv:'val', x:'Values research experience.'},
    {t:'lead', lv:'val', x:'Values leadership shown through activities and service.'},
    {t:'dex', lv:'val', x:'Mentions participation in the arts among experiences it values.'}]},
- vcu:{src:[['DDS FAQ','https://dentistry.vcu.edu/programs/dds/faq/']], items:[
+ vcu:{src:[['DDS FAQ','https://dentistry.vcu.edu/programs/doctor-of-dental-surgery/frequently-asked-questions/']], items:[
    {t:'shadow', lv:'rec', h:100, x:'\u201cStrongly encourage\u201d 100 to 150 hours of general practice shadowing.'}]}
 };
 // Student advice: unofficial, from blogs, forums and dental school Q&As. Read December 22, 2026.

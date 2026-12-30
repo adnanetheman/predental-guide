@@ -50,19 +50,31 @@ function stLabel(r){ return r.state==='gaps' ? (r.gaps+' gap'+(r.gaps>1?'s':''))
 function row(st2, l, why, note){
   return '<li class="req s-'+st2+'"><span class="ic" aria-hidden="true">'+ICON[st2]+'</span><div class="rt"><b>'+esc(l)+'</b><span>'+esc(why)+(note?' \u00b7 '+esc(note):'')+'</span></div></li>';
 }
+// Seats open to someone from Ontario (Canadian schools) or Canada (schools abroad).
+function seatOf(s){
+  if (SEATS[s.id]) return SEATS[s.id];
+  if (s.pending) return {lv:'np', n:'Not checked yet', t:''};
+  const v = ((s.rows||[]).find(r=>/^Seats for|applicants and admits$/.test(r[0]))||['',''])[1];
+  return s.seat || {lv:'np', n:'Not published', t:v.replace(/^(Not published|No count published)\.\s*/, '')};
+}
+function seatBox(s, full){
+  const x = seatOf(s), ca = !s.country;
+  return '<div class="seat seat-'+x.lv+'"><span>Seats open to '+(ca ? 'Ontario residents' : 'Canadians')+'</span><b>'+esc(x.n)+'</b>'+(x.t ? '<p>'+esc(x.t)+'</p>' : '')
+    + (full && ca ? '<p>'+(x.q ? '<strong>Quebec residents:</strong> '+esc(x.q) : 'Schools go by your home province, not your university.')+'</p><p class="checked">Seats checked '+esc(x.chk||SEATS_CHECKED)+oldTag(x.chk||SEATS_CHECKED)+'</p>' : '')+'</div>';
+}
 function card({s, r}){
   const b = BADGE[r.state], miss = missList(r), W = [];
   if (s.qc && !st.dec) W.push(['qc', s.qcNote, 'dec', 'I have a DEC']);
   if (s.stale) W.push(['w', 'Page may not reflect fall 2027 entry yet']);
   for (const t of conflictNotes(s.d.unclear)) W.push(['w', 'Conflicting dates: '+t]);
   W.push(...expReqW(s));
-  const seats = /resident|Manitobans|Maritime|citizen|very unlikely/i.test(s.d.seats) ? s.d.seats : '';
   return '<article class="card school sc-c" id="s-'+s.id+'">'
    + '<div class="sc-top"><div><h4>'+esc(s.name)+'</h4><p>'+esc(GEO[s.id][0])+'</p></div>'
    + '<span class="badge '+b[0]+'">'+b[2]+esc(stLabel(r))+'</span></div>'
+   + seatBox(s)
    + (miss.length ? '<p class="sc-miss">'+I.x+'<span><b>Missing:</b> '+esc(miss.join(', '))+'</span></p>' : '')
    + warnHTML(W)
-   + '<ul class="sc-key">'+gpaKey(s, r)+dlKey(s)+(seats ? '<li><span>Seats</span><div>'+esc(seats)+'</div></li>' : '')+'</ul>'
+   + '<ul class="sc-key">'+gpaKey(s, r)+dlKey(s)+'</ul>'
    + cardChk(s)
    + detBtn(s)
    + '</article>';
@@ -71,12 +83,13 @@ function card({s, r}){
 function schoolBody(s, r){
   const b = BADGE[r.state], pc = Math.round(r.met/r.total*100), barCls = r.state==='gaps'?'g':r.state==='qc'?'q':'', d = s.d;
   const reqs = r.R.map(x=>row(x.s, x.l, x.why, x.s==='met'||x.s==='rec'?'':x.note)).join('');
-  const dl = [['Minimum grade and timing',d.grade],['Which courses count',d.count],['Admissions test',d.test],['Other steps',d.other],['Seats and residency',d.seats],['Application window',d.when],['Cycle the page describes',d.cycle]]
+  const dl = [['Minimum grade and timing',d.grade],['Which courses count',d.count],['Admissions test',d.test],['Other steps',d.other],['All seats',d.seats],['Application window',d.when],['Cycle the page describes',d.cycle]]
     .map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('');
   return '<div class="sd-top"><span class="badge '+b[0]+'">'+b[2]+esc(stLabel(r))+'</span><span class="sc-meta"><span>'+esc(s.prov)+' \u00b7 '+esc(s.prog)+'</span><a href="'+esc(s.src[0][1])+'" target="_blank" rel="noopener">Official page</a></span></div>'
    + (s.stale?'<span class="badge b-stale">'+I.alert+'Page may not reflect fall 2027 entry yet</span>':'')
    + '<div class="prog"><div class="bar"><i class="'+barCls+'" style="width:'+pc+'%"></i></div>'+r.met+' of '+r.total+' met</div>'
    + (s.qc && !st.dec ? '<div class="qc-note">'+esc(s.qcNote)+'</div>' : '')
+   + '<h3 class="pop-h3">Seats for uOttawa students</h3>'+seatBox(s, 1)
    + '<h3 class="pop-h3">Requirements</h3>'
    + '<ul class="reqs">'+reqs+'<li class="req-sep" aria-hidden="true"></li>'
    + row(r.gs==='approx'?'approx':r.gs, 'GPA', r.gs==='approx' ? (r.gw.startsWith(NOPUB) ? NOPUB+', so this uses the GPA you typed. ' : '')+'Likely meets. '+s.gpa.t : r.gw, s.gpa.avg)
