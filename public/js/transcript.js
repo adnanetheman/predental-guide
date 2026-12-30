@@ -144,7 +144,7 @@ function trAdd(replace){
     const old = x => st.x.push({n:xn(x), u:x.units, g:x.g, t:x.term, ...(final ? {early:1} : {})});
     if (!u){ L.slice(0,-1).forEach(old); st.x.push({n:xn(last), u:last.units, g:last.g, t:last.term}); continue; }
     let p = st.p.find(y=>canon(y.code)===u.code); if (!p) st.p.push(p = {code:u.code});
-    delete p.src; p.tr = 1;
+    delete p.src;
     if (last.g || !p.g) p.g = last.g;
     if (last.term || !p.t) p.t = last.term;
     if (!p.g) delete p.g; if (!p.t) delete p.t;

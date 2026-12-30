@@ -70,8 +70,10 @@ function pickView(p){
   const u = UOBY[p.code];
   return {u, cat: p.cat ?? u.cat, w: p.w ?? u.w, lab: p.lab ?? u.lab, up: p.up ?? u.up, changed: p.cat!=null || p.w!=null || p.lab!=null || p.up!=null};
 }
-// An imported course earns no credit if every attempt was failed or withdrawn, so it can't meet a requirement.
-const noCredit = p => !!p.tr && [p.g, ...(p.rep ? [p.g0] : [])].every(g=>/^(E|F|NS|W)$/.test(g||''));
+// A failed or withdrawn course earns no credit, so it can't meet a requirement, unless an earlier attempt was passed.
+// No grade yet and in progress still count, so students can plan ahead.
+const failed = g => /^(E|F|NS|W)$/.test(g||'');
+const noCredit = p => failed(p.g) && !(p.rep && p.g0 && p.g0!=='IP' && !failed(p.g0));
 // Totals used by the checker: steppers plus picked uOttawa courses.
 function eff(st){
   const c = {}, l = {};

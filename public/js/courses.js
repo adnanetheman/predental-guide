@@ -83,6 +83,7 @@ function courseBody(p){
     + '<p class="pk-facts">'+esc(p.units||u.units)+' units, so it counts as '+wTxt(p.units ? v.w : u.w)+' \u00b7 '+(u.lab?'Has a lab':'No lab')+'<br>'+esc(yrText(u))+(u.fr?' \u00b7 In French: '+esc(u.fr):'')+'</p>'
     + '<h3 class="pop-h3">How it counts</h3>'
     + '<div class="map">'+C+' counts as <i>'+esc(CATNAME[v.cat])+', '+short(v.w)+', '+(v.lab?'with lab':'no lab')+(v.cat==='biochem'&&v.up?', upper-year':'')+'</i>'+(v.changed?' (changed by you)':'')+'</div>'
+    + (noCredit(p) ? '<div class="note">'+(p.g==='W' ? 'You withdrew from this course' : 'This course wasn\u2019t passed')+', so it doesn\u2019t count toward school requirements.</div>' : '')
     + (v.cat===u.cat ? '<div class="why">'+(u.unc?'<span class="tag">Unclear</span> The catalogue description doesn\u2019t make the topic clear, so it\u2019s under Other courses. ':'')+esc(u.why)+'.</div>' : '')
     + (u.alt && v.cat!==u.alt ? '<div class="alt">Could also count as '+esc(CATNAME[u.alt])+'.<button type="button" class="linkbtn" data-alt="'+C+'">Switch to '+esc(CATNAME[u.alt])+'</button></div>' : '')
     + (u.alt && v.cat===u.alt ? '<div class="alt">The catalogue sorting is '+esc(CATNAME[u.cat])+'.<button type="button" class="linkbtn" data-alt="'+C+'" data-back="1">Switch back</button></div>' : '')
