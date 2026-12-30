@@ -19,7 +19,7 @@ $('catCounts').addEventListener('click', e=>{ if (e.target.closest('label.chk') 
 for (const id of ['gpa','pct','yrs']) $(id).addEventListener('input', e=>{ st[id]=e.target.value; save(); syncFields(); drawResults(); });
 $('dec').addEventListener('click', ()=>{ st.dec=!st.dec; update(true); });
 $('form').addEventListener('submit', e=>e.preventDefault());
-function setAll(x){ st=JSON.parse(JSON.stringify(x)); editing=null; $('lpMsg').textContent=''; $('cqMsg').textContent=''; lpOpen=false; $('lpAsk').hidden=true; lpSync(); drawCourses(); drawPicked(); drawX(); drawLP(); update(false); }
+function setAll(x){ st=JSON.parse(JSON.stringify(x)); editing=null; $('lpMsg').textContent=''; $('cqMsg').textContent=''; $('trMsg').textContent=''; lpOpen=false; $('lpAsk').hidden=true; lpSync(); drawCourses(); drawPicked(); drawX(); drawLP(); update(false); }
 document.addEventListener('click', e=>{
   if (e.target.closest('[data-try-ex]')) setAll(EXAMPLE);
   else if (e.target.closest('[data-clear-ex]')) setAll(BLANK);
@@ -53,7 +53,7 @@ function pkClick(e){
   if (b.dataset.edit){ editing = editing===b.dataset.edit ? null : b.dataset.edit; drawPicked(); document.querySelector('[data-edit="'+b.dataset.edit+'"]')?.focus(); }
   else if (b.dataset.rm){ if (POP && POP.kind==='course'){ POP.from = $('cq'); POP.refind = null; } st.p = st.p.filter(p=>p.code!==b.dataset.rm); if (editing===b.dataset.rm) editing=null; drawPicked(); drawLP(); update(true); $('cq').focus(); }
   else if (b.dataset.alt){ const u=UOBY[b.dataset.alt]; setPick(u.code,'cat', b.dataset.back ? u.cat : u.alt); document.querySelector('[data-alt="'+u.code+'"]')?.focus(); }
-  else if (b.dataset.reset){ const p=st.p.find(x=>x.code===b.dataset.reset); if (p){ delete p.cat; delete p.w; delete p.lab; delete p.up; } drawPicked(); update(true); }
+  else if (b.dataset.reset){ const p=st.p.find(x=>x.code===b.dataset.reset); if (p){ delete p.cat; delete p.w; delete p.lab; delete p.up; delete p.units; } drawPicked(); update(true); }
   else if (b.dataset.f){ const v = pickView(st.p.find(x=>x.code===b.dataset.code)); setPick(b.dataset.code, b.dataset.f, !v[b.dataset.f]); document.querySelector('[data-f="'+b.dataset.f+'"][data-code="'+b.dataset.code+'"]')?.focus(); }
 }
 $('picked').addEventListener('click', pkClick);

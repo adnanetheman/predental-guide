@@ -16,7 +16,7 @@ Everything visitors can load is in `public/`.
 | `public/data/` | School, course, deadline and test data. **Most updates happen here.** |
 | `public/js/` | How the site works, about one file per page or feature |
 | `public/images/`, `favicon.*`, `apple-touch-icon.png` | Share preview image and icons |
-| `public/fonts/`, `public/vendor/` | Fonts and the 3D globe library, kept here so nothing loads from other sites |
+| `public/fonts/`, `public/vendor/` | Fonts, the 3D globe library and the PDF reader, kept here so nothing loads from other sites |
 | `vercel.json` | Hosting settings |
 
 The scripts are listed at the bottom of `index.html`: data first, then the app. They share names, so keep that order.
@@ -52,6 +52,10 @@ The scripts are listed at the bottom of `index.html`: data first, then the app. 
 ### Adding a school
 
 A new school needs an entry in its schools file and in `school-locations.js`. A Canadian one also needs entries in `CHECKED`, `gpa-methods.js` and `experiences.js`. The "10 Canadian schools" wording is typed directly in `index.html` and `js/schools.js` (and so is the number of schools abroad, on the About page), so update it there too.
+
+## Transcript import
+
+`js/transcript-parser.js` turns the text of a uOttawa unofficial transcript into a list of courses. If uOttawa changes its layout or symbols, that's the file to update (`TR_SYM` holds the grade symbols). `js/transcript.js` is the pop-up where students check the list. Transcripts are read in the browser and never sent anywhere, so please keep it that way, and never add a real transcript to this repository.
 
 ## Keeping it simple
 
@@ -89,4 +93,5 @@ The share preview needs the full address. If the site moves to its own domain, r
 
 - Map outlines: [Natural Earth](https://www.naturalearthdata.com/), through world-atlas
 - Globe: [globe.gl](https://github.com/vasturiano/globe.gl) (MIT licence)
+- PDF reader: [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla (Apache 2.0 licence)
 - Fonts: Figtree and Inter Tight (SIL Open Font License)

@@ -12,9 +12,9 @@ function uoGPA(st){
   const A = [], skip = {pf:0, dr:0, ip:0, none:0}, flags = [];
   for (const p of st.p||[]){
     const u = UOBY[p.code]; if (!u) continue;
-    const last = {c:u.code, units:u.units, g:p.g||'', t:p.t||''};
+    const last = {c:u.code, units:p.units||u.units, g:p.g||'', t:p.t||''};
     if (p.rep){
-      const first = {c:u.code, units:u.units, g:p.g0||'', t:p.t0||'', early:1};
+      const first = {c:u.code, units:p.units||u.units, g:p.g0||'', t:p.t0||'', early:1};
       A.push(first);
       // B-4.5: only the last grade counts in the CGPA, once it is official.
       if (last.g in UO10){ first.drop = 1; }
@@ -22,7 +22,7 @@ function uoGPA(st){
     }
     A.push(last);
   }
-  for (const x of st.x||[]) A.push({c:x.n||'Added course', units:+x.u||3, g:x.g||'', t:x.t||''});
+  for (const x of st.x||[]) A.push({c:x.n||'Added course', units:+x.u||3, g:x.g||'', t:x.t||'', ...(x.early ? {early:1, drop:1} : {})});
   for (const a of A){ if (a.early && a.drop) continue; if (a.g in UO10) continue;
     if (a.g==='S' || a.g==='NS') skip.pf++; else if (a.g==='W') skip.dr++; else if (a.g==='IP') skip.ip++; else skip.none++; }
   const cg = A.filter(a=>a.g in UO10 && !a.drop), u = cg.reduce((s,a)=>s+a.units,0);

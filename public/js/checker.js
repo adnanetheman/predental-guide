@@ -24,8 +24,8 @@ function attempts(st){
   const A = [];
   for (const p of st.p||[]){
     const u = UOBY[p.code]; if (!u) continue;
-    A.push({c:u.code, units:u.units, g:p.g||'', t:p.t||''});
-    if (p.rep) A.push({c:u.code+' (earlier attempt)', units:u.units, g:p.g0||'', t:p.t0||''});
+    A.push({c:u.code, units:p.units||u.units, g:p.g||'', t:p.t||''});
+    if (p.rep) A.push({c:u.code+' (earlier attempt)', units:p.units||u.units, g:p.g0||'', t:p.t0||''});
   }
   for (const x of st.x||[]) A.push({c:x.n||'Added course', units:+x.u||3, g:x.g||'', t:x.t||''});
   return A;
@@ -70,13 +70,15 @@ function pickView(p){
   const u = UOBY[p.code];
   return {u, cat: p.cat ?? u.cat, w: p.w ?? u.w, lab: p.lab ?? u.lab, up: p.up ?? u.up, changed: p.cat!=null || p.w!=null || p.lab!=null || p.up!=null};
 }
+// An imported course earns no credit if every attempt was failed or withdrawn, so it can't meet a requirement.
+const noCredit = p => !!p.tr && [p.g, ...(p.rep ? [p.g0] : [])].every(g=>/^(E|F|NS|W)$/.test(g||''));
 // Totals used by the checker: steppers plus picked uOttawa courses.
 function eff(st){
   const c = {}, l = {};
   for (const id of ALL){ c[id] = +st.c[id] || 0; l[id] = !!st.l[id]; }
   let up = !!st.up;
   for (const p of st.p || []){
-    if (!UOBY[p.code]) continue;
+    if (!UOBY[p.code] || noCredit(p)) continue;
     const v = pickView(p);
     c[v.cat] = Math.round((c[v.cat] + v.w)*10)/10;
     if (v.lab) l[v.cat] = true;

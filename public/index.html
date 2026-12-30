@@ -65,6 +65,11 @@
     <button type="button" class="linkbtn" id="exBtn" data-try-ex>Or try an example student</button>
   </div>
   <div class="ex-banner" id="exCourses" hidden><span>Example student, not your results</span><button type="button" class="btn btn-outline" data-clear-ex>Clear example</button></div>
+  <div class="card step tr-card" id="trCard">
+    <div><h3>Have your uOttawa transcript?</h3><p class="soft">Fill in your courses and grades from it.</p></div>
+    <button type="button" class="btn btn-outline" id="trOpen" aria-haspopup="dialog">Import transcript</button>
+    <p class="lp-msg" id="trMsg" role="status"></p>
+  </div>
   <form class="inputs" id="form" autocomplete="off">
     <section class="card step" aria-labelledby="s1H">
       <h3 id="s1H">1. Load your uOttawa program</h3>
@@ -282,6 +287,14 @@
 </div></section>
 <section class="log-sec" id="changelog" aria-labelledby="logH"><div class="wrap narrow">
 <h3 class="dl-h" id="logH">What’s new</h3>
+<details class="log"><summary>December 30, 2026: Import your transcript</summary>
+<ul><li>My courses can now fill in your courses and grades from your uOttawa unofficial transcript. Choose the PDF or paste its text.</li>
+<li>You check and edit the list before anything is added. Unclear details and courses that aren’t in our list are flagged.</li>
+<li>Repeated courses keep each attempt. Withdrawn courses are left out unless you tick them, and imported courses you didn’t pass don’t count toward school requirements.</li>
+<li>Your transcript is read on your device only. It’s never uploaded or stored.</li></ul>
+</details>
+<details class="fold older"><summary>Older updates</summary>
+<p class="log-intro">Dates are in Toronto time. No school fact was changed without rechecking its official page.</p>
 <details class="log"><summary>December 30, 2026: A simpler, calmer site</summary>
 <ul><li>Each page now has a short title, one sentence on what it’s for, and one main button. Home shows only the headline and your match summary.</li>
 <li>My courses starts with three steps. The Quebec DEC switch, GPA box, average % and courses from other universities are under More options.</li>
@@ -289,8 +302,6 @@
 <li>Schools has a List and a Map view, and schools abroad are grouped by country. Tests shows one test at a time. Past deadlines are folded away.</li>
 <li>Fewer colours, more white space, plainer words and bigger buttons on phones. No school data changed.</li></ul>
 </details>
-<details class="fold older"><summary>Older updates</summary>
-<p class="log-intro">Dates are in Toronto time. No school fact was changed without rechecking its official page.</p>
 <details class="log"><summary data-ty="Aanreen">December 22, 2026: uOttawa GPA, practice and MMI</summary>
 <ul><li>My courses shows your uOttawa GPA out of 10, overall and for each term, using uOttawa’s Academic Regulations A-3 (grading) and B-4.5 (repeating a course). Anything those rules leave unclear is flagged.</li>
 <li>The Tests page has a short practice box under Casper, the Canadian DAT and the American DAT, with timers for Casper and a score for the DAT questions. Every question was written for this guide.</li>
@@ -422,6 +433,8 @@
 <script src="/js/map-controls.js"></script>
 <script src="/js/experiences.js"></script>
 <script src="/js/popups.js"></script>
+<script src="/js/transcript-parser.js"></script>
+<script src="/js/transcript.js"></script>
 <script src="/js/glossary.js"></script>
 <script src="/js/main.js"></script>
 </body>

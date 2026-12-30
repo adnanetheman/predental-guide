@@ -86,7 +86,7 @@ DLG.pop.b.addEventListener('submit', e=>{
   const f = e.target, i = f.dataset.i, n = f.elements.n.value.trim().slice(0,80);
   if (!n){ $('xfErr').textContent = 'Add the course code or name.'; f.elements.n.focus(); return; }
   const v = {n, u:+f.elements.u.value, g:f.elements.g.value, t:f.elements.t.value};
-  let k; if (i==='new'){ st.x.push(v); k = st.x.length-1; } else { k = +i; st.x[k] = v; }
+  let k; if (i==='new'){ st.x.push(v); k = st.x.length-1; } else { k = +i; if (st.x[k].early) v.early = 1; st.x[k] = v; }
   drawX(); update(true);
   POP.from = null; POP.refind = () => document.querySelector('[data-xopen="'+k+'"]'); popClose();
 });

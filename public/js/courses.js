@@ -68,6 +68,7 @@ function drawPicked(){
     const v = pickView(p), u = v.u, id = u.code.replace(' ',''), C = esc(u.code);
     const bits = [p.t ? esc(p.t) : 'No term yet'];
     if (p.rep) bits.push('Repeated');
+    if (noCredit(p)) bits.push('Not counted for schools');
     if (v.changed) bits.push('Changed by you'); else if (u.unc) bits.push('Category unclear');
     return '<div class="pk-row"><button type="button" class="pk-open" data-pkopen="'+C+'" aria-haspopup="dialog"><span class="pk-l1"><b>'+C+'</b><span>'+esc(u.title)+'</span></span>'
       + '<span class="pk-l2"><span class="pk-cat">'+esc(CATNAME[v.cat])+'</span><span>'+bits.join(' \u00b7 ')+'</span></span></button>'
@@ -79,7 +80,7 @@ function drawPicked(){
 function courseBody(p){
   const v = pickView(p), u = v.u, id = u.code.replace(' ',''), C = esc(u.code);
   return '<div class="pk pk-pop">'
-    + '<p class="pk-facts">'+esc(u.units)+' units, so it counts as '+wTxt(u.w)+' \u00b7 '+(u.lab?'Has a lab':'No lab')+'<br>'+esc(yrText(u))+(u.fr?' \u00b7 In French: '+esc(u.fr):'')+'</p>'
+    + '<p class="pk-facts">'+esc(p.units||u.units)+' units, so it counts as '+wTxt(p.units ? v.w : u.w)+' \u00b7 '+(u.lab?'Has a lab':'No lab')+'<br>'+esc(yrText(u))+(u.fr?' \u00b7 In French: '+esc(u.fr):'')+'</p>'
     + '<h3 class="pop-h3">How it counts</h3>'
     + '<div class="map">'+C+' counts as <i>'+esc(CATNAME[v.cat])+', '+short(v.w)+', '+(v.lab?'with lab':'no lab')+(v.cat==='biochem'&&v.up?', upper-year':'')+'</i>'+(v.changed?' (changed by you)':'')+'</div>'
     + (v.cat===u.cat ? '<div class="why">'+(u.unc?'<span class="tag">Unclear</span> The catalogue description doesn\u2019t make the topic clear, so it\u2019s under Other courses. ':'')+esc(u.why)+'.</div>' : '')
@@ -107,13 +108,13 @@ function courseBody(p){
 // ---------- courses added for GPA only ----------
 function drawX(){
   $('xcs').innerHTML = (st.x||[]).map((x,i)=>'<div class="pk-row"><button type="button" class="pk-open" data-xopen="'+i+'" aria-haspopup="dialog"><span class="pk-l1"><b>'+esc(x.n||'Added course')+'</b></span>'
-    + '<span class="pk-l2"><span class="pk-cat">GPA only</span><span>'+esc(x.u||3)+' units \u00b7 '+(x.t ? esc(x.t) : 'No term yet')+'</span></span></button>'
+    + '<span class="pk-l2"><span class="pk-cat">GPA only</span><span>'+esc(x.u||3)+' units \u00b7 '+(x.t ? esc(x.t) : 'No term yet')+(x.early ? ' \u00b7 Earlier attempt' : '')+'</span></span></button>'
     + '<select class="select pk-g" id="xrg-'+i+'" data-xf="g" data-i="'+i+'" aria-label="Grade for '+esc(x.n||'added course')+'">'+gOptsS(x.g)+'</select></div>').join('');
 }
 function xcForm(i){
   const x = (i==='new' ? null : st.x[+i]) || {n:'', u:3, g:'', t:''};
   return '<form class="xform" id="xForm" data-i="'+i+'" novalidate><div class="field"><label for="xfN">Course</label><input class="input" id="xfN" name="n" maxlength="80" autocomplete="off" placeholder="Like HIS 1110" value="'+esc(x.n||'')+'"></div>'
-    + '<div class="xg"><div><label for="xfU">Units</label><select class="select" id="xfU" name="u">'+[1.5,3,6].map(v=>'<option value="'+v+'"'+(+x.u===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'
+    + '<div class="xg"><div><label for="xfU">Units</label><select class="select" id="xfU" name="u">'+[...new Set([1.5,3,6,+x.u||3])].sort((a,b)=>a-b).map(v=>'<option value="'+v+'"'+(+x.u===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'
     + '<div><label for="xfG">Grade</label><select class="select" id="xfG" name="g">'+gOpts(x.g)+'</select></div>'
     + '<div><label for="xfT">Term</label><select class="select" id="xfT" name="t">'+tOpts(x.t)+'</select></div></div>'
     + '<p class="cat-src" style="margin:12px 0 0">A course you add here counts toward your GPA only, not toward school requirements.</p>'
