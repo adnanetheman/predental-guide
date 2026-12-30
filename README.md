@@ -62,6 +62,10 @@ Vercel publishes this repository automatically.
 
 If a change breaks something, open the project on Vercel, go to Deployments, and use Instant Rollback to bring back the previous version.
 
+## Visitor numbers
+
+Open the project on Vercel and go to Analytics. The counter is the small script at the end of the `<head>` in `index.html` and `privacy.html`. It only works on Vercel, so an error about `/_vercel/insights/script.js` on your own computer is normal.
+
 ## Seeing it on your own computer
 
 Opening `index.html` by double-clicking won't work. With [Node.js](https://nodejs.org) installed, run this in the project folder and open the address it shows:
