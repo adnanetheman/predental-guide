@@ -56,7 +56,7 @@ const DL = [
  {s:'western', t:'Virtual interviews', when:'February', w:'No exact days or year on the page.'},
  {s:'mcgill', t:'Casper', when:'By mid-October', w:'No exact day or year on the page.', tl:['casper']},
  {s:'mcgill', t:'Application deadline for Quebec residents', when:'November 1', w:'No year on the page, and deadlines for other applicants are blank. The requirements page is labelled 2026-2027 and the selection page 2027-2028.'},
- {s:'manitoba', t:'Application deadline, and DAT written by', when:'January 15 (DAT by December 1)', w:'These dates are for fall 2026 entry. The page for fall 2027 entry isn\u2019t posted yet.', tl:['cdat']},
+ {s:'manitoba', t:'Application deadline, and DAT written by', when:'January 15 (DAT by November)', w:'The school\u2019s page gives no year for these dates. The DAT must be written no later than November of the year before you\u2019d start.', tl:['cdat']},
  {s:'laval', t:'Application deadline, and DAT result due', when:'March 1', w:'The page was last updated December 2024 and names no entry year.', tl:['cdat']},
  {s:'alberta', t:'Application window', when:'July 1 to November 1', w:'The page isn\u2019t dated (its checklist is labelled 2027), so the year isn\u2019t confirmed.'},
  {s:'uwa', t:'Main round interviews', when:'May', w:'No exact days or year on the page.'},
