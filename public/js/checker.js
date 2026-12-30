@@ -2,6 +2,10 @@
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const fmtDate = iso => { const [y,m,d] = iso.split('-').map(Number); return MONTHS[m-1]+' '+d+', '+y; };
+// "Checked" dates are written as 2026-12-19 or December 19, 2026. After 6 months they get a label.
+const chkDay = x => { const w = /^\d{4}-/.test(x) ? x.split('-').map(Number) : (m=>[+m[3], MONTHS.indexOf(m[1])+1, +m[2]])(x.match(/^(\w+) (\d+), (\d+)$/)); return new Date(w[0], w[1]-1, w[2]); };
+const isOld = x => { const d = chkDay(x); d.setMonth(d.getMonth()+6); d.setDate(d.getDate()+1); return new Date() >= d; };
+const oldTag = x => isOld(x) ? ' <span class="badge b-old">May be out of date</span>' : '';
 
 const EXAMPLE = {c:{other:1},
   l:{}, p:[['BIO 1131','A','Fall 2023'],['BIO 1141','A-','Winter 2024'],['BIO 1150','A+','Winter 2024'],['CHM 1311','A','Fall 2023'],['CHM 1321','B+','Winter 2024'],['MAT 1330','A-','Fall 2023'],['PSY 1101','A','Fall 2023'],['PSY 1102','A+','Winter 2024'],['ENG 1100','A','Winter 2024'],

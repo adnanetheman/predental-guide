@@ -126,6 +126,7 @@ h1{font:800 clamp(44px,7.4vw,88px)/1 var(--head);letter-spacing:-.045em;margin:0
 .b-check{background:var(--ok-bg);color:var(--ok)}
 .b-gaps{background:var(--warn-bg);color:var(--warn)}
 .b-qc{background:var(--info-bg);color:var(--info)}
+.b-old{background:var(--warn-bg);color:#5e3f0f;padding:2px 8px;font-size:12px}
 .b-stale{background:transparent;color:var(--warn);padding:0;font-weight:500}
 /* shadcn Progress */
 .prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted-foreground)}
@@ -574,7 +575,8 @@ dialog.pop[open]::backdrop{animation:fadeIn .2s ease-out}
 .sc-key small.warn,.sc-key .k-warn b{color:var(--warn)}
 .sc-key .k-ok b{color:var(--ok)}
 .sc-key .k-bad b{color:var(--bad)}
-.sc-det{width:100%;margin-top:auto}
+.sc-chk{margin:auto 0 0}
+.sc-det{width:100%}
 .sd-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .sd-dates{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
 .sd-dates li{background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px 12px;line-height:1.4}

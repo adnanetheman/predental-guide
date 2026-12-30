@@ -51,5 +51,5 @@ function drawUoGpa(E){
     + '<li>Pass/fail (S or NS) and withdrawn (DR) courses don\u2019t count. In-progress courses count once they have a final grade.</li>'
     + '<li>For a repeated course, only the last grade counts in the cumulative GPA, even if it\u2019s lower.</li>'
     + '<li>Each term\u2019s GPA uses only that term\u2019s courses. The cumulative GPA is rounded to two decimals. uOttawa doesn\u2019t say how a term GPA is rounded, so it\u2019s shown to two decimals here too.</li></ul>'
-    + '<div class="srcs">'+lk(UO_REG)+lk(UO_REP)+'</div><p class="checked" style="margin:6px 0 0">Checked '+UO_REG_CHECKED+'. The repeat rule has exceptions, such as Telfer School of Management courses and some faculties listed in B-4.5.</p></details>';
+    + '<div class="srcs">'+lk(UO_REG)+lk(UO_REP)+'</div><p class="checked" style="margin:6px 0 0">Checked '+UO_REG_CHECKED+oldTag(UO_REG_CHECKED)+'. The repeat rule has exceptions, such as Telfer School of Management courses and some faculties listed in B-4.5.</p></details>';
 }

@@ -63,6 +63,7 @@ function card({s, r}){
    + (miss.length ? '<p class="sc-miss">'+I.x+'<span><b>Missing:</b> '+esc(miss.join(', '))+'</span></p>' : '')
    + warnHTML(W)
    + '<ul class="sc-key">'+gpaKey(s, r)+dlKey(s)+(seats ? '<li><span>Seats</span><div>'+esc(seats)+'</div></li>' : '')+'</ul>'
+   + cardChk(s)
    + detBtn(s)
    + '</article>';
 }
@@ -87,10 +88,10 @@ function schoolBody(s, r){
    + '<h3 class="pop-h3">School details and sources</h3>'
    + '<div class="det"><dl>'+dl+'</dl>'
    + '<div class="gpa-how"><b>How this school calculates GPA</b>'+esc(GM[s.id].how)+(GM[s.id].here?' '+esc(GM[s.id].here):'')+(GM[s.id].calc?'':' '+esc(NOPUB)+' for uOttawa grades, so no number is shown.')
-   + '<div class="srcs">'+GM[s.id].src.map(([t,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+I.ext+'</a>').join('')+'</div><div class="checked" style="margin-top:6px">Checked '+GPA_CHECKED+'</div></div>'
+   + '<div class="srcs">'+GM[s.id].src.map(([t,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+I.ext+'</a>').join('')+'</div><div class="checked" style="margin-top:6px">Checked '+esc(GM[s.id].chk||GPA_CHECKED)+oldTag(GM[s.id].chk||GPA_CHECKED)+'</div></div>'
    + '<div class="unclear"><b>Unclear or still changing</b>'+esc(d.unclear)+'</div>'
    + '<div class="srcs">'+s.src.map(([t,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+I.ext+'</a>').join('')+'</div>'
-   + '<div class="checked">Last checked '+esc(fmtDate(CHECKED[s.id]))+', from the school\u2019s own pages</div></div>';
+   + '<div class="checked">Last checked '+esc(mainChk(s))+', from the school\u2019s own pages'+oldTag(mainChk(s))+'</div></div>';
 }
 const detBtn = s => '<button type="button" class="btn btn-outline sc-det" data-det="'+s.id+'" aria-haspopup="dialog">See details<span class="sr"> for '+esc(s.name)+'</span></button>';
 const missList = r => r.R.filter(x=>!x.rec && /part|miss|nolab/.test(x.s)).map(x=>x.l+(x.s==='nolab'?' (needs a lab)':x.s==='part'?' (partly)':''))

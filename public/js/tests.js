@@ -48,6 +48,7 @@ function drawTests(){
         + grp('official','Official materials') + grp('free','Free') + grp('paid','Paid'))
       + fold('Official sources', lk(t.src))
       + '<p class="checked">'+esc(PRAC_L[t.id][1])+'</p>'
+      + '<p class="checked">Last checked '+TESTS_CHECKED+', from official pages.'+oldTag(TESTS_CHECKED)+'</p>'
       + '</section>';
   }).join('');
   if (!built){ $('testsBody').innerHTML = dyn; $('testsBody').dataset.built = '1'; for (const t of TESTS) drawPrac(t.id); drawPrac('mmi'); }

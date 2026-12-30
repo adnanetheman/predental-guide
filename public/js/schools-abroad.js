@@ -1,6 +1,10 @@
 // Cards and details for schools outside Canada.
 
 const money = (cur, n) => FX[cur][0]+n.toLocaleString('en-CA');
+// Each school's date, and the oldest date among its details, GPA method and experiences.
+const mainChk = s => CHECKED[s.id] ? fmtDate(CHECKED[s.id]) : s.chk || (s.qual ? US_CHECKED : INTL_CHECKED);
+const schoolChk = s => [mainChk(s), GM[s.id] && (GM[s.id].chk || GPA_CHECKED), EXP[s.id] && (EXP[s.id].chk || EXP_CHECKED)].filter(Boolean).sort((a,b)=>chkDay(a)-chkDay(b))[0];
+const cardChk = s => '<p class="checked sc-chk">'+(s.pending ? 'Details not checked yet' : 'Last checked '+esc(schoolChk(s))+oldTag(schoolChk(s)))+'</p>';
 function intlCard(s){
   // The first sentence of the school's GPA rules. The rest is in the details.
   const gr = (s.rows||[]).find(r=>r[0]==='GPA rules'), gpa = gr && gr[1].match(/^.*?\.(?=\s|$)/)?.[0];
@@ -18,6 +22,7 @@ function intlCard(s){
    + '<ul class="sc-key">'
    + (gpa ? '<li><span>GPA</span><div>'+esc(gpa)+'</div></li>' : '')
    + dlKey(s)+'</ul>'
+   + cardChk(s)
    + detBtn(s)
    + '</article>';
 }
@@ -45,7 +50,7 @@ function intlBody(s){
    + '<div class="det"><dl>'+s.rows.map(([k,v])=>fact(k,v)).join('')+'</dl>'
    + '<div class="unclear"><b>Unclear or not published</b>'+esc(s.unclear)+'</div>'
    + lk(s.src.concat([FX_SRC]))
-   + '<div class="checked">Last checked '+(s.qual?US_CHECKED+', from official school, CODA and ADEA pages':INTL_CHECKED+', from official school, council and application service pages')+'. Exchange rate from the Bank of Canada, '+FX_DATE+'.</div></div>';
+   + '<div class="checked">Last checked '+esc(mainChk(s))+', from official school, '+(s.qual?'CODA and ADEA pages':'council and application service pages')+'. Exchange rate from the Bank of Canada, '+FX_DATE+'.'+oldTag(mainChk(s))+'</div></div>';
 }
 const ALL_S = SCHOOLS.concat(INTL);
 const SBY = Object.fromEntries(ALL_S.map(x=>[x.id,x]));

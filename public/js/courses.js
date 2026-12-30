@@ -161,7 +161,7 @@ function drawLP(){
   $('lpKeep').hidden = !(sv && lpOpen);
   $('lpProg').innerHTML = PROGRAMS.map(x=>'<option value="'+x.id+'"'+(x.id===lp.prog?' selected':'')+'>'+esc(x.n)+'</option>').join('');
   $('lpCoh').innerHTML = P.cohorts.map(x=>'<option value="'+x.id+'"'+(x.id===lp.coh?' selected':'')+'>'+esc(x.n)+'</option>').join('');
-  $('lpSrc').innerHTML = esc(C.says)+' It doesn\u2019t say which start year each set applies to, so check which one your uoZone or academic advisor shows. <a href="'+esc(C.url)+'" target="_blank" rel="noopener">Program page</a>, checked '+esc(C.chk||UO_CHECKED)+'.';
+  $('lpSrc').innerHTML = esc(C.says)+' It doesn\u2019t say which start year each set applies to, so check which one your uoZone or academic advisor shows. <a href="'+esc(C.url)+'" target="_blank" rel="noopener">Program page</a>, checked '+esc(C.chk||UO_CHECKED)+'.'+oldTag(C.chk||UO_CHECKED);
   $('lpYears').innerHTML = '<legend>Years you finished or are taking</legend>' + Object.keys(C.lv).map(y=>{
     const on = lp.yrs.has(+y);
     return '<button type="button" class="yr" data-yr="'+y+'" aria-pressed="'+on+'">Year '+y+' <i>'+C.lv[y].length+' course'+(C.lv[y].length===1?'':'s')+'</i></button>';

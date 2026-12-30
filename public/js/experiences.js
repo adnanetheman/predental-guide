@@ -26,7 +26,7 @@ function expCardLine(s){
   const e = EXP[s.id]; if (!e) return '';
   const chk = e.chk || EXP_CHECKED, src = e.src[0];
   const head = '<div class="sc-exp-h"><b>Experiences</b><a href="#experiences">Log experiences</a></div>';
-  const foot = '<p class="checked sc-exp-src">Source: <a href="'+esc(src[1])+'" target="_blank" rel="noopener">'+esc(src[0])+'</a>, checked '+esc(chk)+'.</p>';
+  const foot = '<p class="checked sc-exp-src">Source: <a href="'+esc(src[1])+'" target="_blank" rel="noopener">'+esc(src[0])+'</a>, checked '+esc(chk)+'.'+oldTag(chk)+'</p>';
   if (!e.items.length) return '<div class="sc-exp">'+head+'<p class="sc-exp-none">'+(e.unclear ? 'Not confirmed. '+esc(e.note) : 'Not stated. '+esc(e.note||''))+'</p>'+foot+'</div>';
   return '<div class="sc-exp">'+head+'<ul>'+expCompare(s).map(c=>'<li class="ex-'+c.st+'"><span class="ic" aria-hidden="true">'+I[EXIC[c.st]]+'</span><div><b>'+esc(EXT[c.it.t])+': '+esc(EXLV[c.it.lv].toLowerCase())+(c.it.h ? ', '+c.it.h+' hours' : '')+'</b><span>'+esc(c.msg)+'</span></div></li>').join('')+'</ul>'
     + (e.partial ? '<p class="checked">Other experience types weren\u2019t rechecked.</p>' : '')+foot+'</div>';
