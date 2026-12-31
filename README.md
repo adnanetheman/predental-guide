@@ -32,7 +32,7 @@ The scripts are listed at the bottom of `index.html`: data first, then the app. 
 | A deadline | `data/deadlines.js` |
 | Which tests a school takes, or study resources | `data/tests.js` |
 | What a school says about experiences | `data/experiences.js` |
-| How a Canadian school calculates GPA | `data/gpa-methods.js` |
+| How a Canadian school calculates GPA | `data/gpa-methods.js`, and `js/gpa-estimates.js` for the rules behind the estimates |
 | uOttawa courses | `data/uottawa-courses.js` |
 | uOttawa programs | `data/uottawa-programs.js` |
 | Practice questions | `data/practice-questions.js` |

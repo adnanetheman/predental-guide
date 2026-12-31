@@ -11,7 +11,7 @@ const EXAMPLE = {c:{other:1},
   l:{}, p:[['BIO 1131','A','Fall 2023'],['BIO 1141','A-','Winter 2024'],['BIO 1150','A+','Winter 2024'],['CHM 1311','A','Fall 2023'],['CHM 1321','B+','Winter 2024'],['MAT 1330','A-','Fall 2023'],['PSY 1101','A','Fall 2023'],['PSY 1102','A+','Winter 2024'],['ENG 1100','A','Winter 2024'],
     ['BIO 2133','A','Fall 2024'],['CHM 2120','A-','Fall 2024'],['BCH 2333','A','Winter 2025'],['STA 2392','A+','Winter 2025'],['PHY 1321','B+','Fall 2024'],['PHY 1322','A-','Winter 2025'],
     ['BCH 3120','A','Fall 2025'],['PHS 3341','A','Fall 2025'],['BIO 3124','IP','Winter 2026'],['PHS 3342','IP','Winter 2026']].map(([code,g,t])=>({code,g,t})),
-  x:[], gpa:'3.86', pct:'', yrs:'3', dec:false, up:false, ex:true};
+  x:[], gpa:'', pct:'', yrs:'3', dec:false, up:false, ex:true};
 const BLANK = {c:{}, l:{}, p:[], x:[], gpa:'', pct:'', yrs:'3', dec:false, up:false, ex:false};
 
 // ---------- grades and GPA ----------
@@ -133,22 +133,23 @@ function evalSchool(s, st){
     }
     R.push(...out);
   }
-  // GPA: the school's own method where it publishes one, otherwise the typed GPA.
-  const g = parseFloat(st.gpa), p = parseFloat(st.pct), G = s.gpa, m = GM[s.id], cg = calcGPA(s, st);
-  let gs, gw;
+  // GPA: the school's own method where it publishes one, otherwise a number the student typed, otherwise an estimate.
+  const g = parseFloat(st.gpa), p = parseFloat(st.pct), G = s.gpa, m = GM[s.id], cg = calcGPA(s, st), est = estGPA(s, st);
+  const typed = G.pctOnly ? !isNaN(p) : (!isNaN(p) && G.pct) || !isNaN(g);
+  let gs, gw, byEst = false;
   if (m.calc && cg.n){
     gs = cg.gpa>=G.min ? 'met' : 'miss';
     gw = 'Your GPA for '+m.short+' ('+m.scale+'): '+cg.gpa.toFixed(2)+'. '+(gs==='met'?'Meets':'Below')+' the '+G.min.toFixed(2)+' minimum. '+gpaBasis(cg);
   }
   else if (G.none || G.cr){ gs='info'; gw=(cg.any ? NOPUB+'. ' : '')+G.t; }
+  else if (est && !typed){ byEst = true; gs = est.need || est.lv==='close' ? 'info' : est.lv==='ok' ? 'approx' : 'miss'; gw = estLine(est)+(est.need ? ' '+G.t+'.' : ''); }
   else if (G.pctOnly){
     if (!isNaN(p)) { gs = p>=G.pctOnly?'met':'miss'; gw = (p>=G.pctOnly?'Meets ':'Below ')+G.t.charAt(0).toLowerCase()+G.t.slice(1); }
-    else { gs='info'; gw=(cg.any ? NOPUB+', so no number is shown. ' : '')+'Add your average % to check. Needs '+G.t.charAt(0).toLowerCase()+G.t.slice(1); }
+    else { gs='info'; gw='Add your grades, or your average %, to check. Needs '+G.t.charAt(0).toLowerCase()+G.t.slice(1); }
   } else if (!isNaN(p) && G.pct){ gs = p>=G.pct?'met':'miss'; gw=(p>=G.pct?'Meets: ':'Below: ')+G.t; }
-  else if (!isNaN(g)){ gs = g>=G.min?'met':'miss'; gw=(g>=G.min?'Meets: ':'Below: ')+G.t; if (G.approx && gs==='met') gs='approx'; }
-  else { gs='info'; gw=(cg.any && !m.calc ? NOPUB+', so no number is shown. Type a GPA above to compare. ' : 'Add your GPA, or grades on your courses. ')+G.t; }
-  if (!m.calc && cg.any && !isNaN(g) && !(G.none||G.cr||G.pctOnly)) gw = NOPUB+', so this uses the GPA you typed. '+gw;
-  if (!m.calc && cg.any && G.pctOnly && !isNaN(p)) gw = NOPUB+', so this uses the average you typed. '+gw;
+  else if (!isNaN(g)){ gs = g>=G.min?'met':'miss'; gw=(g>=G.min?'Meets: ':'Below: ')+G.t; if (G.approx && gs==='met'){ gs='approx'; gw='Likely meets: '+G.t; } }
+  else { gs='info'; gw='Add your GPA, or grades on your courses. '+G.t; }
+  if (est && typed) gw = 'Uses the number you typed. '+gw+'. '+estLine(est);
   // years
   const y = +st.yrs, Y = s.yrs; let ys, yw;
   if (Y.info){ ys='info'; yw=Y.t; }
@@ -163,5 +164,5 @@ function evalSchool(s, st){
   else if (gaps) state='gaps';
   else if (gs==='info' || gs==='approx' || ys==='info') state='check';
   else state='match';
-  return {R, gs, gw, ys, yw, gaps, met, total, state};
+  return {R, gs, gw, est: byEst ? est : null, ys, yw, gaps, met, total, state};
 }

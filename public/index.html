@@ -103,7 +103,7 @@
       <div id="xcs"></div>
       <button type="button" class="linkbtn" id="xAdd" aria-haspopup="dialog">+ Add a course that isn’t listed</button>
       <details class="lm"><summary>Learn more</summary>
-        <p>With a grade and term on each course, we work out your GPA the way each school does. Tap a course to change how it counts. A course that isn’t listed counts toward your GPA only.</p>
+        <p>With a grade and term on each course, we work out your GPA for Toronto and Western the way they do, and estimate it for Dalhousie, Saskatchewan, Alberta and UBC. The other four schools don’t publish a minimum GPA. Tap a course to change how it counts. A course that isn’t listed counts toward your GPA only.</p>
         <p class="cat-src">Course details come from uOttawa’s catalogue: the <a href="https://catalogue.uottawa.ca/en/courses/" target="_blank" rel="noopener">2026-2027 catalogue</a> and the <a href="https://catalogue.uottawa.ca/archive/2025-2026/en/courses/" target="_blank" rel="noopener">2025-2026 catalogue</a>, both checked December 19, 2026 (courses added for the Biology, Biochemistry, Biopharmaceutical Science, Human Kinetics, Nutrition and Psychology programs on December 20). Each course is sorted by what it covers, not its subject code.</p>
         <p>Course matches are a guide, because each school decides which courses count.</p>
       </details>
@@ -115,8 +115,8 @@
       </div>
       <details class="lm more-opt" id="moreOpt"><summary>More options<span id="moreUse"></span></summary>
         <div class="fields">
-          <div class="field"><label for="gpa">GPA out of 4</label><input class="input" id="gpa" type="number" inputmode="decimal" step="0.01" min="0" max="4.3" placeholder="3.80"><small>For schools that don’t say how they work out your GPA.</small></div>
-          <div class="field"><label for="pct">Average %</label><input class="input" id="pct" type="number" inputmode="decimal" step="0.1" min="0" max="100" placeholder="85"><small>Some schools use a percentage.</small></div>
+          <div class="field"><label for="gpa">GPA out of 4</label><input class="input" id="gpa" type="number" inputmode="decimal" step="0.01" min="0" max="4.3" placeholder="3.80"><small>Optional. Replaces our estimate for Dalhousie, Alberta and UBC.</small></div>
+          <div class="field"><label for="pct">Average %</label><input class="input" id="pct" type="number" inputmode="decimal" step="0.1" min="0" max="100" placeholder="85"><small>Optional. Replaces our estimate for Saskatchewan, Dalhousie and UBC.</small></div>
         </div>
         <div class="sw-row"><div><b id="decLbl">I have a Quebec science diploma (DEC)</b><span>From a Quebec college (CEGEP). Montréal and Laval ask for its courses.</span></div><button type="button" class="switch" role="switch" id="dec" aria-checked="false" aria-labelledby="decLbl"></button></div>
         <h4>Courses from another university</h4>
@@ -288,13 +288,18 @@
 </div></section>
 <section class="log-sec" id="changelog" aria-labelledby="logH"><div class="wrap narrow">
 <h3 class="dl-h" id="logH">What’s new</h3>
+<details class="log"><summary>December 30, 2026: GPA estimates</summary>
+<ul><li>Dalhousie, Saskatchewan, Alberta and UBC now estimate your GPA from the grades you added, using each school’s own rules. Before, you had to type a number.</li>
+<li>If your estimate is close to the minimum, the card says it’s too close to tell.</li>
+<li>You can still type your own GPA or average under More options, and it replaces the estimate.</li></ul>
+</details>
+<details class="fold older"><summary>Older updates</summary>
+<p class="log-intro">Dates are in Toronto time. No school fact was changed without rechecking its official page.</p>
 <details class="log"><summary>December 30, 2026: Seats for uOttawa students</summary>
 <ul><li>Every school card now shows how many seats are open to you, or says the number isn’t published.</li>
 <li>Ten links to school and test pages that had moved or stopped working are fixed.</li>
 <li>Manitoba now says to write the DAT no later than November, not December 1.</li></ul>
 </details>
-<details class="fold older"><summary>Older updates</summary>
-<p class="log-intro">Dates are in Toronto time. No school fact was changed without rechecking its official page.</p>
 <details class="log"><summary>December 30, 2026: Last checked dates</summary>
 <ul><li>Every school card now shows when its details were last checked.</li>
 <li>Anything we haven’t checked in over 6 months is labelled “May be out of date”.</li></ul>
@@ -437,6 +442,7 @@
 <script src="/data/school-locations.js"></script>
 <script src="/data/glossary.js"></script>
 <script src="/js/checker.js"></script>
+<script src="/js/gpa-estimates.js"></script>
 <script src="/js/state.js"></script>
 <script src="/js/courses.js"></script>
 <script src="/js/schools-abroad.js"></script>

@@ -92,7 +92,7 @@ function schoolBody(s, r){
    + '<h3 class="pop-h3">Seats for uOttawa students</h3>'+seatBox(s, 1)
    + '<h3 class="pop-h3">Requirements</h3>'
    + '<ul class="reqs">'+reqs+'<li class="req-sep" aria-hidden="true"></li>'
-   + row(r.gs==='approx'?'approx':r.gs, 'GPA', r.gs==='approx' ? (r.gw.startsWith(NOPUB) ? NOPUB+', so this uses the GPA you typed. ' : '')+'Likely meets. '+s.gpa.t : r.gw, s.gpa.avg)
+   + row(r.gs==='approx'?'approx':r.gs, 'GPA', r.gw, s.gpa.avg)
    + row(r.ys, 'Years of study', r.yw)
    + '</ul>'
    + cardTests(s)
@@ -100,7 +100,7 @@ function schoolBody(s, r){
    + '<h3 class="pop-h3">Dates in this guide</h3>'+schoolDates(s)
    + '<h3 class="pop-h3">School details and sources</h3>'
    + '<div class="det"><dl>'+dl+'</dl>'
-   + '<div class="gpa-how"><b>How this school calculates GPA</b>'+esc(GM[s.id].how)+(GM[s.id].here?' '+esc(GM[s.id].here):'')+(GM[s.id].calc?'':' '+esc(NOPUB)+' for uOttawa grades, so no number is shown.')
+   + '<div class="gpa-how"><b>How this school calculates GPA</b>'+esc(GM[s.id].how)+(GM[s.id].here?' '+esc(GM[s.id].here):'')+(GM[s.id].calc||GM[s.id].est?'':' '+esc(NOPUB)+' for uOttawa grades, so no number is shown.')
    + '<div class="srcs">'+GM[s.id].src.map(([t,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+I.ext+'</a>').join('')+'</div><div class="checked" style="margin-top:6px">Checked '+esc(GM[s.id].chk||GPA_CHECKED)+oldTag(GM[s.id].chk||GPA_CHECKED)+'</div></div>'
    + '<div class="unclear"><b>Unclear or still changing</b>'+esc(d.unclear)+'</div>'
    + '<div class="srcs">'+s.src.map(([t,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+I.ext+'</a>').join('')+'</div>'
@@ -118,13 +118,21 @@ function gpaKey(s, r){
   let mine = null;
   if (m.calc && cg.n) mine = cg.gpa.toFixed(2);
   else if (G.none || G.cr) mine = '';
-  else if (G.pctOnly) mine = !isNaN(p) ? p+'% average' : null;
+  else if (r.est) return estKey(s, r.est);
+  else if (G.pctOnly) mine = !isNaN(p) ? p+'% average (you typed)' : null;
   else if (!isNaN(p) && G.pct) mine = p+'% average';
   else if (!isNaN(g)) mine = g.toFixed(2)+' (the GPA you typed)';
   const cls = r.gs==='miss' ? 'k-bad' : (r.gs==='met'||r.gs==='approx') ? 'k-ok' : '';
   return '<li class="'+cls+'"><span>GPA</span><div>'+(mine===''
     ? '<b>'+esc(G.t)+'</b>'
-    : '<b>'+(mine===null ? (m.calc ? '<a href="#courses">Add your grades</a>' : '<a href="#courses" data-more-opt="'+(G.pctOnly ? 'pct' : 'gpa')+'">Add your '+(G.pctOnly ? 'average' : 'GPA')+'</a>') : esc(mine)+(r.gs==='miss' ? ', below the minimum' : r.gs==='met' ? ', meets the minimum' : r.gs==='approx' ? ', likely meets it' : ''))+'</b><small>'+esc(G.t)+'</small>')+'</div></li>';
+    : '<b>'+(mine===null ? '<a href="#courses">Add your grades</a>' : esc(mine)+(r.gs==='miss' ? ', below the minimum' : r.gs==='met' ? ', meets the minimum' : r.gs==='approx' ? ', likely meets it' : ''))+'</b><small>'+esc(G.t)+'</small>'+(mine===null && m.est ? typeLink(G) : ''))+'</div></li>';
+}
+const typeLink = G => '<small><a href="#courses" data-more-opt="'+(G.pctOnly ? 'pct' : 'gpa')+'">Type '+(G.pctOnly ? 'an average' : 'a GPA')+' instead</a></small>';
+// An estimate says so, and never shows a firm pass.
+function estKey(s, e){
+  const say = e.sci ? 'but your higher sciences are '+(e.sci==='low' ? 'likely below the minimum' : 'too close to tell') : {ok:'likely meets the minimum', low:'likely below the minimum', close:'too close to tell'}[e.lv];
+  return '<li class="'+(e.need ? '' : {ok:'k-ok', low:'k-bad', close:'k-warn'}[e.lv])+'"><span>GPA</span><div><b>'+esc(e.need ? 'No estimate yet' : e.txt+', '+say)+'</b><small>'
+    + (e.need ? esc(e.need)+(e.need===NEED_TERMS ? ' <a href="#courses">Go to My courses</a>' : '') : 'Estimate from your grades.')+'</small><small>'+esc(s.gpa.t)+'</small>'+typeLink(s.gpa)+'</div></li>';
 }
 const nextDl = s => { const t = todayD(), L = DL.filter(x=>x && x.s===s.id);
   return {up: L.filter(x=>x.d && pd(x.e||x.d) >= t).sort((a,b)=>a.d.localeCompare(b.d))[0], un: L.filter(x=>!x.d)}; };

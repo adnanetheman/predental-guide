@@ -141,7 +141,7 @@ h1{font:800 clamp(44px,7.4vw,88px)/1 var(--head);letter-spacing:-.045em;margin:0
 .req .rt{flex:1;min-width:0;overflow-wrap:anywhere}
 .req .rt b{display:block;font-weight:600}
 .req .rt span{display:block;color:var(--muted-foreground);font-size:13px;margin-top:1px}
-.s-met .ic{background:var(--ok-bg);color:var(--ok)}
+.s-met .ic,.s-approx .ic{background:var(--ok-bg);color:var(--ok)}
 .s-part .ic,.s-nolab .ic{background:var(--warn-bg);color:var(--warn)}
 .s-miss .ic{background:var(--bad-bg);color:var(--bad)}
 .s-info .ic,.s-qc .ic,.s-rec .ic{background:var(--info-bg);color:var(--info)}
